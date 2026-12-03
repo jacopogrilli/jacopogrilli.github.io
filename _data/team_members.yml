@@ -35,7 +35,7 @@
   country: usa
   fromlatitude: 39.11488884951013
   fromlongitude: -77.56478484405119
-  website: https://wrshoemaker.github.io/
+  website: https://soma-labo.github.io/team.html
   photo: wshoemaker.jpeg
   info: Postdoc, May 2022 - April 2026
   email: williamrshoemaker@gmail.com
@@ -66,7 +66,7 @@
   fromlongitude: 17.124873481689537
   website: https://onofriomazzarisi.github.io/
   photo: omazzarisi.png
-  info: TLQS Postdoc (joint OGS-ICTP), started November 2023
+  info: TLQS Postdoc (joint OGS-ICTP), November 2023 - October 2026
   email: onofrio.mazzarisi@gmail.com
   description: "My background is in theoretical physics and my PhD focused on nonequilibrium statistical mechanics. While I keep an active interest in the fundamentals and methods of statistical physics, the focus of my research mostly shifted to its interface with ecology and evolution. I am currently focusing on links between population dynamics and macro-ecological patterns, microbial ecology and physiology and analysis of stochastic time series. "
   number_educ: 4
@@ -86,7 +86,7 @@
   mendeleyusername:
   stravausername: 40079808
   cv:
-  past: 0
+  past: 1
 
 
 - name: Mihael Špacapan
@@ -248,7 +248,7 @@
   fromlatitude: -6.920817339564152
   fromlongitude: 107.62353863735886
   photo: abupu.jpg
-  info: Ph.D. student at SISSA (joint ICTP-SISSA), started Oct 2022
+  info: Ph.D. student at SISSA (joint ICTP-SISSA), Oct 2022 - Oct 2026
   email: anna.bupu@gmail.com
   description: "I am a physics student interested in biological systems, especially in the  variation of the composition of microbial communities and their relation with  ecological function. My current research centers on investigating the  reproducibility of microbial communities at various taxonomical levels using a  data-driven approach in combination with models."
   number_educ: 2
@@ -268,7 +268,7 @@
   mendeleyusername:
   stravausername:
   cv: abupu_cv.pdf
-  past: 0
+  past: 1
 
 - name: Solmaz Golmohammadi
   role: phd
@@ -327,6 +327,35 @@
   stravausername:
   cv: Roaa_Mohammed_s_CV.pdf
   past: 0
+
+- name: Arjun Mandyam Dhati
+  role: phd
+  country: ind
+  fromlatitude: 12.9716
+  fromlongitude: 77.5946
+  photo: adhati.jpg
+  info: "Ph.D. student in Physics at the University of Trieste, started Nov 2026"
+  email: amandyam@ictp.it
+  description: "In my undergrad, I studied both math and biology. I'm interested in theoretical ecology and evolution, with a particular focus on microbial systems. I want to explore whether one can gain insights into ecological and evolutionary properties of microbes by building models from simple physiological properties. I'm also interested in using such a theoretical framework to analyse and contextualize data."
+  number_educ: 1
+  education1: BS-MS, Indian Institute of Science Education and Research (IISER) Pune, India
+  education2:
+  education3:
+  education4:
+  twitterusername:
+  githubusername:
+  scholarusername: c0Fy7t0AAAAJ
+  resgateusername:
+  orcidusername:
+  publonsusername:
+  arxivusername:
+  biorxivusername:
+  linkedinusername:
+  mendeleyusername:
+  stravausername:
+  cv:
+  past: 0
+
 
 - name: Ricardo Garcia
   role: master
