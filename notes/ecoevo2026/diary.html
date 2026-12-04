@@ -81,7 +81,8 @@ footer.site { border-top: 1px solid var(--rule); padding-top: 1rem; padding-bott
 footer.site a { color: var(--muted); }
 </style>
 <script>window.MathJax = { output: { displayOverflow: 'linebreak' } };</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+<script defer=""
+src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
 type="text/javascript"></script>
 </head>
 <body>
@@ -470,6 +471,61 @@ model (<a href="l9.html#mutation-and-drift">L9</a>). Exercises and
 solutions are in the <a
 href="extra-mat.html#exercises-by-emanuele-pigani">additional
 material</a>.</p>
+<p><strong>Fri 27/11</strong> — . <a
+href="l12.html#rotifers-and-algae">Rotifers eating algae</a> oscillate
+for a year and <a href="l12.html#phages-and-bacteria">phages and
+bacteria</a> do the same over tens of hours. We built <a
+href="l12.html#a-model-for-predator-and-prey">a model for predator and
+prey</a>. Removing the carrying capacity and the handling time gives <a
+href="l12.html#lotkavolterra">Lotka–Volterra</a>. After <a
+href="l12.html#rescaling">rescaling</a> there are <a
+href="l12.html#two-fixed-points">two fixed points</a>, and the
+coexistence one is a center. Separating the variables gives <a
+href="l12.html#a-conserved-quantity">a conserved quantity</a>: the
+populations oscillate forever, with an amplitude set by the start, <a
+href="l12.html#like-a-frictionless-pendulum">like a frictionless
+pendulum</a>, and as fragile. At the break, <a
+href="l12.html#lotka-and-volterra">the story of Lotka and Volterra</a>.
+With <a href="l12.html#a-prey-with-a-carrying-capacity">a carrying
+capacity for the prey</a> there are <a
+href="l12.html#three-fixed-points">three fixed points</a>. <a
+href="l12.html#who-controls-whom">Who controls whom</a>: feeding the
+prey increases the predator, not the prey, and removing the predator
+releases the prey. Finally <a
+href="l12.html#a-predator-that-saturates">a predator that saturates</a>:
+as the carrying capacity of the prey grows, the predator cannot invade,
+then coexists at a stable point, then no fixed point is stable (<a
+href="l12.html#three-regimes">three regimes</a>). What happens then is
+for the next class.</p>
+<p><strong>Wed 2/12</strong> — From the <a
+href="l12.html#three-regimes">third regime</a> of the saturating
+predator, where no fixed point is stable. <a
+href="l12.html#the-populations-stay-bounded">The populations stay
+bounded</a>, in a triangle, and <a
+href="l12.html#nullclines-and-the-direction-of-the-flow">the
+nullclines</a> show the flow turning around the coexistence point: the
+populations settle on <a href="l12.html#a-limit-cycle">a limit
+cycle</a>. There is no limit cycle <a
+href="l12.html#when-cycles-are-impossible">when there is a
+potential</a>, and in the plane <a
+href="l12.html#poincarébendixson">Poincaré–Bendixson</a> guarantees at
+least one when the trajectories are bounded and cannot settle. At a <a
+href="l12.html#hopf-bifurcation">Hopf bifurcation</a> a fixed point
+loses its stability to a cycle born with zero amplitude. We came back to
+<a href="l12.html#enrichment">enrichment</a>, then looked at a real food
+web, <a href="l12.html#a-plankton-food-web">plankton from the Baltic
+Sea</a>, whose populations fluctuate with no apparent regularity under
+constant conditions. After the break, <a href="l12.html#a-food-chain">a
+food chain</a> of prey, predator and top predator: two coupled
+oscillators, and a trajectory that never repeats itself. We defined <a
+href="l12.html#attractors">attractors</a> (fixed points, limit cycles,
+strange attractors) and saw the hallmark of chaos, <a
+href="l12.html#sensitive-dependence-on-initial-conditions">sensitive
+dependence on initial conditions</a>: nearby starts separate
+exponentially, at a rate given by the Lyapunov exponent, and the memory
+of the start is lost after a time of order its inverse. Questions closed
+the class: <a href="l12.html#telling-a-cycle-from-chaos">how to tell a
+cycle from chaos</a> in practice.</p>
 <div class="pagenav bottom">
   <a href="index.html">&larr; Back to index</a>
   <a class="download" href="diary.md" download>&darr; Markdown</a>

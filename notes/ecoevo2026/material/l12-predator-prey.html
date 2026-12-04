@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predator and prey</title>
+<!--
+  Interactive figure for L12: predator-prey with logistic prey and a Holling type II functional
+  response (Rosenzweig-MacArthur), in the notation of the class (27/11): prey N, predator V,
+    dN/dt = r N (1 - N/N_max) - phi N V / (1 + phi h N),   dV/dt = y phi N V / (1 + phi h N) - d V,
+  in units where r = phi = y = 1 (code variables: x = N, y = V, K = N_max, m = d).
+  N_max = infinity and h = 0 is Lotka-Volterra (closed orbits); h = 0 with finite N_max damps the cycles
+  (stable spiral); h > 0 gives a Hopf bifurcation at N_max = 1/h + 2 N*, N* = d/(1 - d h)
+  (in the rescaled units of the class, kappa = (m+1)/(m-1) with kappa = h N_max, m = 1/(h d)).
+  Sliders: N_max (last notch = infinity), h, d. 2026-12-01: labels changed to the class notation. Panels: phase plane (nullclines, flow, fixed points,
+  trajectory from a draggable start); x(t), y(t); minima and maxima of the prey on the attractor
+  against K (numerical), with the current K.
+  Embedded in the published note as an iframe (`![[L12-predator-prey.html]]`). Self-contained.
+  Same layout and colours as L6-competition-nullclines.html.
+-->
+<style>
+:root {
+  --bg: #fdfdfc; --fg: #1f2328; --muted: #5b6470; --accent: #1a5fb4;
+  --rule: #e3e5e8;
+  --prey: #1f2328; --pred: #c27c0e; --red: #c44e52;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --fg: #e6e7ea; --muted: #9aa1ab; --accent: #7fb2ff;
+    --rule: #2c3038;
+    --prey: #e6e7ea; --pred: #e3a64a; --red: #ef8a8d;
+  }
+}
+:root { --grid: color-mix(in srgb, var(--muted) 12%, transparent);
+        --band: color-mix(in srgb, var(--prey) 14%, transparent);
+        --flow: color-mix(in srgb, var(--muted) 55%, transparent); }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+html.embedded, html.embedded body { background: transparent; }
+body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { padding: 4px 0 8px; }
+.sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .1rem 1.1rem; margin-bottom: .35rem; }
+@media (max-width: 560px) { .sliders { grid-template-columns: 1fr; } }
+.sl { display: flex; align-items: center; gap: .45rem; }
+.sl label { min-width: 1.6em; font-weight: 600; white-space: nowrap; }
+.sl input[type=range] { flex: 1 1 auto; min-width: 80px; accent-color: var(--accent); }
+.sl output { min-width: 2.8em; text-align: right; font-variant-numeric: tabular-nums; }
+.controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.controls .lab { color: var(--muted); font-size: .9rem; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: .88rem; background: transparent; color: var(--muted); border: 0;
+              padding: .15rem .6rem; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--fg); font-weight: 600; }
+.readout { color: var(--muted); font-size: .9rem; min-height: 3em; margin-bottom: .4rem; font-variant-numeric: tabular-nums; }
+.readout b { color: var(--fg); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 2px; }
+svg { display: block; width: 100%; touch-action: none; }
+.grid, svg, svg text { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+svg text { fill: var(--muted); font-size: 12px; }
+svg .axis { stroke: var(--rule); stroke-width: 1; }
+svg .gridl { stroke: var(--grid); stroke-width: 1; }
+svg .ncx { fill: none; stroke: var(--prey); stroke-width: 2.3; }
+svg .ncy { fill: none; stroke: var(--pred); stroke-width: 2.3; }
+svg .tsx { fill: none; stroke: var(--prey); stroke-width: 2; }
+svg .tsy { fill: none; stroke: var(--pred); stroke-width: 2; }
+svg .traj { fill: none; stroke: var(--accent); stroke-width: 1.7; opacity: .85; }
+svg .start { fill: var(--bg); stroke: var(--accent); stroke-width: 2; cursor: grab; }
+svg .flow { fill: var(--flow); }
+svg .flowl { stroke: var(--flow); stroke-width: 1.2; }
+svg .stable-pt { fill: var(--fg); stroke: var(--bg); stroke-width: 2; }
+svg .unstable-pt { fill: var(--bg); stroke: var(--fg); stroke-width: 2; }
+svg .center-pt { fill: var(--muted); stroke: var(--bg); stroke-width: 2; }
+svg .band { fill: var(--band); }
+svg .bline { fill: none; stroke: var(--prey); stroke-width: 1.6; }
+svg .eq { fill: none; stroke: var(--prey); stroke-width: 1.6; }
+svg .eq-unst { fill: none; stroke: var(--prey); stroke-width: 1.4; stroke-dasharray: 4 4; }
+svg .now { stroke: var(--accent); stroke-width: 1.6; }
+svg .hopf { stroke: var(--red); stroke-width: 1.2; stroke-dasharray: 3 3; }
+svg .hopflab { fill: var(--red); font-size: 11px; }
+.note { font-size: .82rem; color: var(--muted); margin-top: .4rem; }
+.cx { color: var(--prey); font-weight: 600; } .cy { color: var(--pred); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sliders" id="sliders"></div>
+  <div class="controls">
+    <span class="lab">Examples:</span>
+    <span class="seg" role="group" aria-label="examples" id="presets"></span>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="grid">
+    <figure><svg id="p1" role="img" aria-label="phase plane"></svg>
+      <figcaption>Phase plane (drag the open circle to move the start)</figcaption></figure>
+    <figure><svg id="p2" role="img" aria-label="populations against time"></svg>
+      <figcaption>Prey and predator in time, from that start</figcaption></figure>
+    <figure><svg id="p3" role="img" aria-label="prey against carrying capacity"></svg>
+      <figcaption>Prey on the attractor against <i>N</i><sub>max</sub> (click to set it)</figcaption></figure>
+  </div>
+  <div class="note">
+    <span class="cx">Prey</span> <i>N</i>, <span class="cy">predator</span> <i>V</i>; units where the prey growth rate <i>r</i>, the attack rate <i>φ</i> and the yield <i>y</i> are 1:
+    d<i>N</i>/d<i>t</i> = <i>N</i>(1 − <i>N</i>/<i>N</i><sub>max</sub>) − <i>NV</i>/(1 + <i>hN</i>), d<i>V</i>/d<i>t</i> = <i>V</i>(<i>N</i>/(1 + <i>hN</i>) − <i>d</i>).
+    <i>N</i><sub>max</sub>: carrying capacity of the prey (last notch: no self-limitation); <i>h</i>: handling time (0: Lotka–Volterra); <i>d</i>: predator death rate.
+    Phase plane: black line the prey nullcline, orange line the predator nullcline (the axes are nullclines too); grey arrows the direction of the flow; blue line the trajectory.
+    Dots: fixed points, filled if stable, open if unstable, grey if a center.
+    Last panel: minimum and maximum of the prey on the attractor (shaded band, log scale), and the coexistence point <i>N</i>* (dashed where unstable); red dashed line: the Hopf bifurcation.
+  </div>
+</div>
+<script>
+"use strict";
+if (window.parent !== window) document.documentElement.classList.add("embedded");
+const NS = "http://www.w3.org/2000/svg";
+const readout = document.getElementById("readout");
+const G = 1;                                 // max predator growth per unit prey eaten (fixed)
+const LKMIN = -0.5, LKMAX = 1.5, LKINF = 1.6; // log10 K slider; last notch = infinity
+
+// ---------------------------------------------------------------- parameters
+const SPEC = [   // key, label, min, max, step
+  ["lk", "<i>N</i><sub>max</sub>", LKMIN, LKINF, 0.01],
+  ["h", "<i>h</i>", 0, 1.5, 0.01],
+  ["m", "<i>d</i>", 0.1, 0.9, 0.01],
+];
+const PRESETS = {
+  lv:    { label: "Lotka–Volterra",  lk: LKINF, h: 0, m: 0.5 },
+  self:  { label: "self-limited prey", lk: Math.log10(3), h: 0, m: 0.5 },
+  sat:   { label: "handling, stable", lk: Math.log10(2.5), h: 0.5, m: 0.5 },
+  cycle: { label: "limit cycle", lk: Math.log10(6), h: 0.5, m: 0.5 },
+  rich:  { label: "enriched", lk: Math.log10(20), h: 0.5, m: 0.5 },
+};
+const PKEYS = ["lk", "h", "m"];
+let par = { ...PRESETS.lv };
+let state = { start: [1.2, 0.6] };
+const TMAX = 60, DT = 0.01;
+
+const inputs = {}, outs = {};
+const slBox = document.getElementById("sliders");
+for (const [k, lab, mn, mx, st] of SPEC) {
+  const d = document.createElement("div");
+  d.className = "sl";
+  d.innerHTML = `<label for="${k}">${lab}</label><input type="range" id="${k}" min="${mn}" max="${mx}" step="${st}"><output for="${k}"></output>`;
+  slBox.appendChild(d);
+  inputs[k] = d.querySelector("input"); outs[k] = d.querySelector("output");
+  inputs[k].addEventListener("input", () => {
+    let v = +inputs[k].value;
+    if (k === "lk" && v > LKMAX) v = LKINF;
+    if (k === "lk" && v > LKMAX - 0.005 && v < LKINF) v = Math.min(v, LKMAX);
+    par[k] = v; syncPresets(); draw(k !== "lk");
+  });
+}
+const segBox = document.getElementById("presets");
+for (const k in PRESETS) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = PRESETS[k].label; b.dataset.k = k;
+  b.addEventListener("click", () => { for (const q of PKEYS) par[q] = PRESETS[k][q]; syncInputs(); syncPresets(); draw(true); });
+  segBox.appendChild(b);
+}
+function syncInputs() { for (const k of PKEYS) inputs[k].value = par[k]; }
+function syncPresets() {
+  for (const b of segBox.children) {
+    const p = PRESETS[b.dataset.k];
+    b.setAttribute("aria-pressed", PKEYS.every(k => Math.abs(p[k] - par[k]) < 1e-9));
+  }
+}
+const Kval = () => (par.lk >= LKINF - 1e-9 ? Infinity : Math.pow(10, par.lk));
+function showValues() {
+  const K = Kval();
+  outs.lk.textContent = isFinite(K) ? (K < 10 ? K.toFixed(2) : K.toFixed(1)) : "∞";
+  outs.h.textContent = par.h.toFixed(2); outs.m.textContent = par.m.toFixed(2);
+}
+
+// ---------------------------------------------------------------- model
+function makeF(K, h, m) {
+  return u => {
+    const x = u[0], y = u[1], f = x / (1 + h * x);
+    return [x * (isFinite(K) ? 1 - x / K : 1) - f * y, y * (G * f - m)];
+  };
+}
+function rk4(F, x, dt) {
+  const k1 = F(x);
+  const k2 = F([x[0] + dt / 2 * k1[0], x[1] + dt / 2 * k1[1]]);
+  const k3 = F([x[0] + dt / 2 * k2[0], x[1] + dt / 2 * k2[1]]);
+  const k4 = F([x[0] + dt * k3[0], x[1] + dt * k3[1]]);
+  return [Math.max(x[0] + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), 1e-300),
+          Math.max(x[1] + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]), 1e-300)];
+}
+function coexistence(K, h, m) {
+  if (G - m * h <= 0) return null;
+  const xs = m / (G - m * h);
+  if (isFinite(K) && xs >= K) return null;
+  const ys = (isFinite(K) ? 1 - xs / K : 1) * (1 + h * xs);
+  const j11 = xs * (-(isFinite(K) ? 1 / K : 0) + ys * h / Math.pow(1 + h * xs, 2));
+  const j12 = -xs / (1 + h * xs), j21 = G * ys / Math.pow(1 + h * xs, 2);
+  return { x: xs, y: ys, tr: j11, det: -j12 * j21 };
+}
+function hopfK(h, m) {             // K_H = 1/h + 2 x*, only for h > 0
+  if (h <= 0 || G - m * h <= 0) return Infinity;
+  return 1 / h + 2 * m / (G - m * h);
+}
+function trajectory(F, s0) {
+  let x = s0.slice(); const pts = [[0, x[0], x[1]]];
+  const n = Math.round(TMAX / DT);
+  for (let k = 1; k <= n; k++) { x = rk4(F, x, DT); if (k % 4 === 0) pts.push([k * DT, x[0], x[1]]); }
+  return pts;
+}
+
+// bifurcation scan against K (recomputed when h or m change)
+let scan = null;
+function doScan() {
+  const { h, m } = par, out = [];
+  for (let i = 0; i <= 70; i++) {
+    const lk = LKMIN + (LKMAX - LKMIN) * i / 70, K = Math.pow(10, lk), F = makeF(K, h, m);
+    const c = coexistence(K, h, m);
+    if (!c) { out.push({ K, lo: K, hi: K, xs: null }); continue; }
+    let x = [c.x * 1.2, c.y * 0.9], lo = Infinity, hi = 0;
+    const dt = 0.02, n1 = 15000, n2 = 25000;
+    for (let k = 0; k < n2; k++) { x = rk4(F, x, dt); if (k > n1) { lo = Math.min(lo, x[0]); hi = Math.max(hi, x[0]); } }
+    out.push({ K, lo, hi, xs: c.x, stable: c.tr < 0 });
+  }
+  scan = out;
+}
+
+// ---------------------------------------------------------------- drawing helpers
+const M = { l: 44, r: 10, t: 10, b: 40 };
+const geom = {};
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function nice(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+function ticks(max) { const s = nice(max / 4), t = []; for (let v = 0; v <= max + 1e-9; v += s) t.push(+v.toPrecision(6)); return t; }
+function setup(id, p) {
+  const svg = document.getElementById(id);
+  const w = svg.parentElement.clientWidth;
+  const h = Math.round(Math.min(Math.max(w * 0.85, 200), 300));
+  svg.setAttribute("width", w); svg.setAttribute("height", h); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const tx = p.logx ? v => Math.log10(v) : v => v, ty = p.logy ? v => Math.log10(v) : v => v;
+  const sx = v => M.l + (tx(v) - tx(p.x[0])) / (tx(p.x[1]) - tx(p.x[0])) * (w - M.l - M.r);
+  const sy = v => M.t + (ty(p.y[1]) - ty(v)) / (ty(p.y[1]) - ty(p.y[0])) * (h - M.t - M.b);
+  const ix = px => { const u = tx(p.x[0]) + (px - M.l) / (w - M.l - M.r) * (tx(p.x[1]) - tx(p.x[0])); return p.logx ? Math.pow(10, u) : u; };
+  const iy = py => { const u = ty(p.y[1]) - (py - M.t) / (h - M.t - M.b) * (ty(p.y[1]) - ty(p.y[0])); return p.logy ? Math.pow(10, u) : u; };
+  geom[id] = { svg, w, h, sx, sy, ix, iy, p };
+}
+function frame(id) {
+  const { svg, w, h, sx, sy, p } = geom[id];
+  svg.textContent = "";
+  const defs = el("defs", {}, svg);
+  const cp = el("clipPath", { id: id + "-clip" }, defs);
+  el("rect", { x: M.l, y: M.t, width: w - M.l - M.r, height: h - M.t - M.b }, cp);
+  const bg = el("g", { "clip-path": `url(#${id}-clip)` }, svg);
+  for (const v of p.yt) el("line", { class: "gridl", x1: M.l, x2: w - M.r, y1: sy(v), y2: sy(v) }, svg);
+  for (const v of p.yt) el("text", { x: M.l - 6, y: sy(v) + 4, "text-anchor": "end" }, svg).textContent = p.ytl ? p.ytl(v) : v;
+  for (const v of p.xt) el("text", { x: sx(v), y: h - M.b + 15, "text-anchor": "middle" }, svg).textContent = p.xtl ? p.xtl(v) : v;
+  el("line", { class: "axis", x1: M.l, x2: M.l, y1: M.t, y2: h - M.b }, svg);
+  el("line", { class: "axis", x1: M.l, x2: w - M.r, y1: h - M.b, y2: h - M.b }, svg);
+  el("text", { x: (M.l + w - M.r) / 2, y: h - 9, "text-anchor": "middle" }, svg).textContent = p.xl;
+  const yc = (M.t + h - M.b) / 2;
+  el("text", { x: 11, y: yc, "text-anchor": "middle", transform: `rotate(-90 11 ${yc})` }, svg).textContent = p.yl;
+  return { bg, fg: el("g", { "clip-path": `url(#${id}-clip)` }, svg) };
+}
+function poly(id, pts, cls, parent) {
+  const { sx, sy } = geom[id];
+  let d = "";
+  pts.forEach((q, i) => { d += (i ? "L" : "M") + sx(q[0]).toFixed(1) + "," + sy(q[1]).toFixed(1); });
+  return el("path", { d, class: cls }, parent);
+}
+function dot(id, x, y, cls, parent, r = 5.5) {
+  const { sx, sy } = geom[id];
+  return el("circle", { cx: sx(x), cy: sy(y), r, class: cls }, parent);
+}
+
+// ---------------------------------------------------------------- panels
+function drawPhase(F, traj, K, c) {
+  const { h, m } = par;
+  let xm = 0, ym = 0;
+  for (const q of traj) { xm = Math.max(xm, q[1]); ym = Math.max(ym, q[2]); }
+  xm = Math.max(xm, state.start[0], c ? c.x : 0) * 1.08;
+  if (isFinite(K)) xm = Math.max(xm, K * 1.05);
+  ym = Math.max(ym, state.start[1], c ? c.y : 0) * 1.08;
+  xm = nice(Math.min(xm, 60)); ym = nice(Math.min(ym, 60));
+  setup("p1", { x: [0, xm], y: [0, ym], xt: ticks(xm), yt: ticks(ym), xl: "prey N", yl: "predator V" });
+  const id = "p1", { sx, sy, p, svg } = geom[id];
+  const { bg, fg } = frame(id);
+  const n = 10, L = 6, H = 3.2;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const x = [(i + 0.5) / n * p.x[1], (j + 0.5) / n * p.y[1]];
+    const v = F(x), dx = sx(x[0] + v[0]) - sx(x[0]), dy = sy(x[1] + v[1]) - sy(x[1]), mm = Math.hypot(dx, dy);
+    if (mm < 1e-12) continue;
+    const ux = dx / mm, uy = dy / mm, cx = sx(x[0]), cy = sy(x[1]), tx = cx + ux * L, ty = cy + uy * L;
+    el("line", { class: "flowl", x1: cx - ux * L, y1: cy - uy * L, x2: tx - ux * H, y2: ty - uy * H }, bg);
+    el("path", { class: "flow", d: `M${tx},${ty} L${tx - ux * 2 * H - uy * H},${ty - uy * 2 * H + ux * H} L${tx - ux * 2 * H + uy * H},${ty - uy * 2 * H - ux * H} Z` }, bg);
+  }
+  // prey nullcline y = (1 - x/K)(1 + h x); predator nullcline x = x*
+  const pts = [];
+  const xend = isFinite(K) ? K : p.x[1];
+  for (let i = 0; i <= 200; i++) { const x = xend * i / 200; pts.push([x, (isFinite(K) ? 1 - x / K : 1) * (1 + h * x)]); }
+  poly(id, pts, "ncx", fg);
+  if (G - m * h > 0) { const xs = m / (G - m * h); poly(id, [[xs, 0], [xs, 1e4]], "ncy", fg); }
+  poly(id, traj.map(q => [q[1], q[2]]), "traj", fg);
+  dot(id, 0, 0, "unstable-pt", svg);
+  if (isFinite(K)) dot(id, K, 0, c ? "unstable-pt" : "stable-pt", svg);
+  if (c) dot(id, c.x, c.y, Math.abs(c.tr) < 1e-12 ? "center-pt" : c.tr < 0 ? "stable-pt" : "unstable-pt", svg);
+  dot(id, state.start[0], state.start[1], "start", svg, 6);
+}
+function drawTime(traj) {
+  let ym = 0; for (const q of traj) ym = Math.max(ym, q[1], q[2]);
+  ym = nice(Math.min(ym * 1.05, 60));
+  setup("p2", { x: [0, TMAX], y: [0, ym], xt: [0, 20, 40, 60], yt: ticks(ym), xl: "time (1/r)", yl: "N, V" });
+  const { fg } = frame("p2");
+  poly("p2", traj.map(q => [q[0], q[1]]), "tsx", fg);
+  poly("p2", traj.map(q => [q[0], q[2]]), "tsy", fg);
+}
+function drawScan(K) {
+  let ymax = 1; for (const s of scan) ymax = Math.max(ymax, s.hi);
+  ymax = Math.pow(10, Math.ceil(Math.log10(ymax * 1.1)));
+  const ymin = 1e-3;
+  const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const lt = v => { const e = Math.round(Math.log10(v)); return e === 0 ? "1" : e === 1 ? "10" : "10" + String(e).split("").map(ch => SUP[ch]).join(""); };
+  const yt = []; for (let e = -3; Math.pow(10, e) <= ymax; e++) yt.push(Math.pow(10, e));
+  setup("p3", { x: [Math.pow(10, LKMIN), Math.pow(10, LKMAX)], y: [ymin, ymax], logx: true, logy: true,
+                xt: [0.5, 1, 3, 10, 30], yt, ytl: lt, xl: "carrying capacity Nₘₐₓ", yl: "prey N" });
+  const id = "p3", { sx, sy, svg, h } = geom[id];
+  const { bg, fg } = frame(id);
+  const clampv = v => Math.max(v, ymin * 0.5);
+  let d = "";
+  scan.forEach((s, i) => { d += (i ? "L" : "M") + sx(s.K).toFixed(1) + "," + sy(clampv(s.hi)).toFixed(1); });
+  for (let i = scan.length - 1; i >= 0; i--) d += "L" + sx(scan[i].K).toFixed(1) + "," + sy(clampv(scan[i].lo)).toFixed(1);
+  el("path", { d: d + "Z", class: "band" }, bg);
+  poly(id, scan.map(s => [s.K, clampv(s.hi)]), "bline", fg);
+  poly(id, scan.map(s => [s.K, clampv(s.lo)]), "bline", fg);
+  const st = scan.filter(s => s.xs !== null && s.stable), un = scan.filter(s => s.xs !== null && !s.stable);
+  if (st.length) poly(id, st.map(s => [s.K, s.xs]), "eq", fg);
+  if (un.length) poly(id, un.map(s => [s.K, s.xs]), "eq-unst", fg);
+  const KH = hopfK(par.h, par.m);
+  if (isFinite(KH) && KH < Math.pow(10, LKMAX)) {
+    el("line", { class: "hopf", x1: sx(KH), x2: sx(KH), y1: M.t, y2: h - M.b }, svg);
+    el("text", { class: "hopflab", x: sx(KH) + 3, y: M.t + 11 }, svg).textContent = "Hopf";
+  }
+  if (isFinite(K)) el("line", { class: "now", x1: sx(K), x2: sx(K), y1: M.t, y2: h - M.b }, svg);
+}
+
+// ---------------------------------------------------------------- readout
+function describe(K, c) {
+  const { h, m } = par, KH = hopfK(h, m);
+  const f = v => (Math.abs(v) < 1e-12 ? "0" : Math.abs(v) >= 100 ? v.toFixed(0) : v.toPrecision(3));
+  if (!c) {
+    readout.innerHTML = G - m * h <= 0
+      ? "<b>The predator cannot persist</b>: even with unlimited prey it eats at most 1/<i>h</i> per unit time, less than its mortality needs."
+      : `<b>The predator cannot persist</b>: at the prey's carrying capacity <i>N</i><sub>max</sub> it grows at a negative rate. It needs <i>N</i><sub>max</sub> &gt; <i>N</i>* = ${f(m / (G - m * h))}.`;
+    return;
+  }
+  const per = 2 * Math.PI / Math.sqrt(c.det - c.tr * c.tr / 4 > 0 ? c.det - c.tr * c.tr / 4 : NaN);
+  let kind;
+  if (!isFinite(K) && h === 0) kind = "<b>Center</b>: Lotka–Volterra. Closed orbits, whose size is set by the start (drag it).";
+  else if (c.tr < 0) kind = `<b>Stable ${c.tr * c.tr < 4 * c.det ? "spiral" : "node"}</b>: damped ${c.tr * c.tr < 4 * c.det ? "oscillations" : "approach"} to the coexistence point.` + (isFinite(KH) ? ` Hopf at <i>N</i><sub>max</sub> = ${f(KH)}.` : " With <i>h</i> = 0 no enrichment destabilizes it.");
+  else if (!isFinite(K)) kind = "<b>Unstable spiral, no limit</b>: without self-limitation of the prey the oscillations grow without bound.";
+  else kind = `<b>Unstable spiral → limit cycle</b>: past the Hopf point <i>N</i><sub>max</sub> = ${f(KH)}, the populations settle on a cycle whose size does not depend on the start.`;
+  readout.innerHTML = `${kind}<br>Coexistence point <i>N</i>* = ${f(c.x)}, <i>V</i>* = ${f(c.y)}; trace ${f(c.tr)}, determinant ${f(c.det)}` +
+    (isFinite(per) ? `; period of small oscillations 2π/ω = ${f(per)}.` : ".");
+}
+
+function draw(rescan) {
+  showValues();
+  const K = Kval(), F = makeF(K, par.h, par.m), c = coexistence(K, par.h, par.m);
+  if (rescan || !scan) doScan();
+  const traj = trajectory(F, state.start);
+  drawPhase(F, traj, K, c); drawTime(traj); drawScan(K); describe(K, c);
+  postHeight();
+}
+
+// ---------------------------------------------------------------- interaction
+function pointerPos(id, e) {
+  const rc = geom[id].svg.getBoundingClientRect();
+  return [geom[id].ix(e.clientX - rc.left), geom[id].iy(e.clientY - rc.top)];
+}
+function dragOn(id, onMove) {
+  const svg = document.getElementById(id);
+  svg.addEventListener("pointerdown", e => { e.preventDefault(); svg.setPointerCapture(e.pointerId); onMove(pointerPos(id, e)); });
+  svg.addEventListener("pointermove", e => { if (svg.hasPointerCapture(e.pointerId)) onMove(pointerPos(id, e)); });
+}
+dragOn("p1", ([x, y]) => {
+  const p = geom.p1.p;
+  state.start = [Math.min(Math.max(x, 0.005), p.x[1]), Math.min(Math.max(y, 0.005), p.y[1])]; draw(false);
+});
+dragOn("p3", ([K]) => {
+  par.lk = Math.round(Math.min(Math.max(Math.log10(K), LKMIN), LKMAX) * 100) / 100;
+  syncInputs(); syncPresets(); draw(false);
+});
+document.querySelectorAll(".grid").forEach(g => g.addEventListener("selectstart", e => e.preventDefault()));
+
+let lastH = 0;
+function postHeight() {
+  const h = Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height);
+  if (h !== lastH && window.parent !== window) { lastH = h; window.parent.postMessage({ widgetHeight: h }, "*"); }
+}
+let rt;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => draw(false), 60); });
+syncInputs(); syncPresets(); draw(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Jacopo Grilli">
+<meta name="generator" content="publish_notes.py">
+<title>Lecture 12. Predation: bacteria and phages · Ecology &amp;
+Evolution 2026</title>
+<style>
+:root {
+  --bg: #fdfdfc; --fg: #1f2328; --muted: #5b6470; --accent: #1a5fb4;
+  --rule: #e3e5e8; --code: #f1f2f4; --note: #2563eb; --warning: #c2410c; --tip: #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --fg: #e6e7ea; --muted: #9aa1ab; --accent: #7fb2ff;
+    --rule: #2c3038; --code: #22252b; --note: #7fb2ff; --warning: #f0a36b; --tip: #6cc98b;
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+header.site, main, footer.site { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+header.site {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-top: 1rem; font-size: .9rem;
+}
+header.site a { color: var(--muted); text-decoration: none; }
+header.site a:hover { color: var(--accent); }
+header.site nav { display: flex; gap: 1rem; align-items: center; }
+.resources { margin: 1.2rem 0; line-height: 2; }
+.resources a { text-decoration: none; }
+.resources a:hover { text-decoration: underline; }
+.resources a[href*=".pdf"]::before, .resources a[href*=".key"]::before,
+.resources a[href*=".pptx"]::before, .resources a[href*=".zip"]::before {
+  content: ""; display: inline-block; width: .72em; height: .96em;
+  margin-right: .3em; vertical-align: -.1em;
+  background: center/contain no-repeat var(--icon);
+}
+.resources a[href*=".pdf"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%23c0392b'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.resources a[href*=".key"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%231d6ff2'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.resources a[href*=".pptx"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%23d24726'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.resources a[href*=".zip"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%236b7280'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.pagenav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin: 1.2rem 0; font-size: .9rem; }
+.pagenav.bottom { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.pagenav a { color: var(--muted); text-decoration: none; }
+.pagenav a:hover { color: var(--accent); }
+a.download {
+  border: 1px solid var(--rule); border-radius: 6px; padding: .15rem .6rem;
+  white-space: nowrap;
+}
+a.download:hover { border-color: var(--accent); }
+main { padding-bottom: 3rem; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 1.2rem 0 1rem; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 2.4rem 0 .8rem; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 .6rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+blockquote { margin: 1.2rem 0; padding: .1rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+code { background: var(--code); padding: .1em .3em; border-radius: 4px; font-size: .9em; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; display: block; overflow-x: auto; margin: 1.2rem 0; font-size: .95rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: .4rem .75rem; text-align: left; vertical-align: top; }
+th { border-bottom-width: 2px; }
+li { margin: .25rem 0; }
+.math.display, mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.callout {
+  --c: var(--note);
+  border-left: 4px solid var(--c); border-radius: 6px; padding: .5rem 1rem; margin: 1.4rem 0;
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+.callout-warning, .callout-caution, .callout-danger { --c: var(--warning); }
+.callout-tip, .callout-success, .callout-example { --c: var(--tip); }
+.callout-figure { --c: var(--muted); }  /* grey box, e.g. around an interactive figure */
+.callout-title, details.callout > summary { font-weight: 650; }
+details.callout > summary { cursor: pointer; }
+footer.site { border-top: 1px solid var(--rule); padding-top: 1rem; padding-bottom: 2rem; font-size: .85rem; color: var(--muted); }
+footer.site a { color: var(--muted); }
+</style>
+<script>window.MathJax = { output: { displayOverflow: 'linebreak' } };</script>
+<script defer=""
+src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+type="text/javascript"></script>
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Ecology &amp; Evolution 2026</a>
+  <a href="/">Jacopo Grilli</a>
+</header>
+<main>
+<div class="pagenav top">
+  <span><a href="index.html">&larr; Back to index</a></span>
+  <a class="download" href="l12.md" download>&darr; Markdown</a>
+</div>
+<h1 id="lecture-12.-predation-bacteria-and-phages">Lecture 12.
+Predation: bacteria and phages</h1>
+<div class="resources">
+<p>Slides: <a
+href="https://www.dropbox.com/scl/fi/wsc7xa5aa2qk2dfo3xw1b/L12.pdf?rlkey=at9iw9kpu2dumg3j5jpfbgk4z&amp;dl=1">pdf</a>
+· <a
+href="https://www.dropbox.com/scl/fi/t6u85conpmpf6ikv8vhnh/L12.key?rlkey=vyzizz1vw2ckv5tiox5vltvbe&amp;dl=1">keynote</a>
+· <a
+href="https://www.dropbox.com/scl/fi/wr2nbyjkbypth2cfekvvg/L12.pptx?rlkey=k4byyjksj41yx69fo6k9z4v3j&amp;dl=1">powerpoint</a></p>
+</div>
+<hr />
+<p>In <a href="l11.html">L11</a> populations were limited by resources
+that do not reproduce: chemicals supplied by the environment, or
+produced by other species. Many organisms take their energy from other
+living organisms instead. The forms are many: predators eating prey,
+ants cooperating to kill a cicada much larger than each of them,
+herbivores eating plants, parasites growing on a host without killing
+it. All of them fit the same framework.</p>
+<h2 id="things-that-eat-other-things">Things that eat other things</h2>
+<h3 id="rotifers-and-algae">Rotifers and algae</h3>
+<p>Rotifers are small animals, a fraction of a millimetre long, that eat
+unicellular algae. In a chemostat with light and nutrients, the algae
+grow and the rotifers eat them. <a
+href="https://doi.org/10.1038/s41586-019-1857-0">Blasius et al. 2020</a>
+counted both every day, in ten chemostats, for up to a year (data on <a
+href="https://doi.org/10.6084/m9.figshare.10045976.v1">figshare</a>).</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">374 days of rotifers and algae</span></p>
+<p>Run C1 (80 µmol/L of nitrogen in the inflow): rotifers (orange, left
+axis) and algae (black, right axis). Data: Blasius et al. 2020. Shaded:
+the window of the next figure.</p>
+<p><img src="material/l12-blasius-full.png" /></p>
+</div>
+<p>The populations do not settle. Zooming in, the fluctuations are not
+just noise:</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Forty days of it</span></p>
+<p>Same run, days 160–200, each population divided by its mean over the
+run.</p>
+<p><img src="material/l12-blasius-zoom.png" /></p>
+</div>
+<p>They oscillate. In run C1 the rotifers peak 54 times in 372 days,
+with a median of 7 days between peaks (6 for the algae), and they peak
+after the algae: the cross-correlation of the two log-densities is
+largest at a lag of one day (1–3 days across the ten runs).</p>
+<h3 id="phages-and-bacteria">Phages and bacteria</h3>
+<p>A thousand times smaller. Bacteriophages (“bacteria eaters”) are
+viruses of bacteria. A phage attaches with its tail to a protein on the
+cell surface, often a channel or a transporter, and injects its DNA. The
+cell’s own machinery (RNA polymerase, ribosomes) then makes the proteins
+of the phage, which assemble into new phages inside the cell. Finally
+the cell bursts (<em>lysis</em>), releasing tens to hundreds of phages
+(the <em>burst size</em>). The phages of <a
+href="l3.html#biology-intro">L3</a> were used the same way, as a killing
+agent. Phage and bacterium sit at the boundary between predation and
+parasitism.</p>
+<p><a
+href="https://doi.org/10.1890/0012-9658%281997%29078%5B2303:EOREOA%5D2.0.CO;2">Bohannan
+&amp; Lenski 1997</a> grew <em>E. coli</em> with the phage T4 in
+glucose-limited chemostats (<a href="l11.html#chemostat">L11</a>): 30
+ml, dilution rate 0.2/h, counting bacteria and phages twice a day by
+plating.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title"><em>E. coli</em> and phage T4 in a
+chemostat</span></p>
+<p>Glucose 0.5 mg/L in the inflow. Densities per ml, log scale, in one
+of three replicate chemostats. Points: data of Bohannan &amp; Lenski
+1997 (Fig. 3B, digitized). The dotted line marks the first detection of
+T4-resistant mutants.</p>
+<p><img src="material/l12-bl-data-high.png" /></p>
+</div>
+<p>The same phenomenon on a different timescale: oscillations over four
+to five orders of magnitude, with a period of about two days instead of
+a week, the phages peaking after the bacteria. After about 200 hours,
+mutants that T4 cannot infect appear, and the bacteria stop oscillating
+(evolution, for a later lecture).</p>
+<p>Our goal is to understand why these populations oscillate.</p>
+<h2 id="a-model-for-predator-and-prey">A model for predator and
+prey</h2>
+<p>Call <span class="math inline">\(N\)</span> the prey (bacteria,
+algae) and <span class="math inline">\(V\)</span> the predator (phages,
+rotifers).</p>
+<p><strong>The prey without predators.</strong> Logistic growth, as in
+<a href="l4.html">L4</a>: rate <span class="math inline">\(r\)</span>
+and carrying capacity <span class="math inline">\(N_{\max}\)</span>.</p>
+<p><strong>Predation.</strong> Each predator meets prey at a rate
+proportional to their density, <span class="math inline">\(\phi
+N\)</span> (mass action, as in <a
+href="l4.html#why-growth-saturates">L4</a>). But the number of prey a
+predator can eat per unit time cannot grow forever: each prey takes a
+time <span class="math inline">\(h\)</span> to handle (to catch, eat and
+digest it). A predator alternates between searching, which takes on
+average <span class="math inline">\(1/(\phi N)\)</span> per prey, and
+handling, <span class="math inline">\(h\)</span>, so it eats</p>
+<p><span class="math display">\[
+f(N) = \frac{1}{1/(\phi N)+h} = \frac{\phi N}{1+\phi hN}
+\]</span></p>
+<p>prey per unit time: proportional to <span
+class="math inline">\(N\)</span> when prey are rare, saturating at <span
+class="math inline">\(1/h\)</span> when they are abundant. It is the
+time budget of the transporter of <a
+href="l4.html#why-growth-saturates">L4</a>, one level up, and in ecology
+it is called the <em>type II functional response</em> (<a
+href="https://doi.org/10.4039/Ent91385-7">Holling 1959</a>). The density
+in <span class="math inline">\(f\)</span> is the prey density <span
+class="math inline">\(N\)</span> that the predator meets, not the
+carrying capacity <span class="math inline">\(N_{\max}\)</span>: however
+large the field, a lion eats at most one gazelle per handling time.</p>
+<p><strong>The predator.</strong> Each prey eaten makes <span
+class="math inline">\(y\)</span> predators (the yield, or efficiency:
+biomass is not converted one to one). Without prey, predators die at
+rate <span class="math inline">\(d\)</span>.</p>
+<p><span class="math display">\[
+\boxed{\ \frac{dN}{dt} = rN\left(1-\frac{N}{N_{\max}}\right) -
+\frac{\phi NV}{1+\phi hN} ,
+\qquad
+\frac{dV}{dt} = y\,\frac{\phi NV}{1+\phi hN} - dV\ }
+\]</span></p>
+<p>For phages, <span class="math inline">\(\phi\)</span> is the
+adsorption rate, <span class="math inline">\(y\)</span> the burst size
+(minus the phage used up in the infection), <span
+class="math inline">\(d\)</span> the decay and washout of free phages.
+Mathematically, the prey is the predator’s resource, as in <a
+href="l11.html">L11</a>; the difference is that this resource
+reproduces.</p>
+<p>We first remove both complications (<span
+class="math inline">\(N_{\max}\to\infty\)</span>, <span
+class="math inline">\(h\to0\)</span>), then put them back one at a
+time.</p>
+<h2 id="lotkavolterra">Lotka–Volterra</h2>
+<p>With <span class="math inline">\(N_{\max}\to\infty\)</span> and <span
+class="math inline">\(h\to0\)</span>:</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = rN - \phi NV ,
+\qquad
+\frac{dV}{dt} = y\phi NV - dV .
+\]</span></p>
+<h3 id="rescaling">Rescaling</h3>
+<p>Three quantities can be rescaled: time, prey and predator. With</p>
+<p><span class="math display">\[
+\tau = rt ,
+\qquad
+u = \frac{y\phi}{d}\,N ,
+\qquad
+v = \frac{\phi}{r}\,V ,
+\qquad
+\alpha = \frac{d}{r} ,
+\]</span></p>
+<p>the equations become</p>
+<p><span class="math display">\[
+\boxed{\ \frac{du}{d\tau} = u\,(1-v) ,
+\qquad
+\frac{dv}{d\tau} = \alpha\,v\,(u-1)\ }
+\]</span></p>
+<p>the predator–prey model of Lotka (1925) and <a
+href="https://doi.org/10.1038/118558a0">Volterra 1926</a>. One parameter
+is left, the ratio <span class="math inline">\(\alpha\)</span> of the
+predator’s death rate to the prey’s growth rate.</p>
+<h3 id="two-fixed-points">Two fixed points</h3>
+<p>Either <span class="math inline">\(u=0\)</span>, and then <span
+class="math inline">\(v=0\)</span>; or <span
+class="math inline">\(v=1\)</span>, and then <span
+class="math inline">\(u=1\)</span>. Two fixed points, not four as for
+two competitors (<a href="l6.html#fixed-points">L6</a>): without the
+predator the prey grows forever, so there is no “prey alone” point. In
+the original units the coexistence point is</p>
+<p><span class="math display">\[
+N^* = \frac{d}{y\phi} ,
+\qquad
+V^* = \frac{r}{\phi} ,
+\]</span></p>
+<p>so <span class="math inline">\(u=N/N^*\)</span> and <span
+class="math inline">\(v=V/V^*\)</span>.</p>
+<p>The Jacobian is</p>
+<p><span class="math display">\[
+J=\begin{pmatrix} 1-v &amp; -u\\ \alpha v &amp;
+\alpha(u-1)\end{pmatrix}.
+\]</span></p>
+<ul>
+<li>At <span class="math inline">\((0,0)\)</span>, <span
+class="math inline">\(J=\operatorname{diag}(1,-\alpha)\)</span>: a
+saddle. Prey alone grow, predators alone die.</li>
+<li>At <span class="math inline">\((1,1)\)</span>,</li>
+</ul>
+<p><span class="math display">\[
+J=\begin{pmatrix} 0 &amp; -1\\ \alpha &amp; 0\end{pmatrix},
+\qquad
+\operatorname{tr}J=0 ,
+\qquad
+\det J=\alpha&gt;0 ,
+\qquad
+\lambda_\pm=\pm i\sqrt\alpha .
+\]</span></p>
+<p>Purely imaginary eigenvalues: a <em>center</em> (<a
+href="s1.html#two-dimensions">S1</a>), neither stable nor unstable.
+Close to the fixed point the populations oscillate with frequency <span
+class="math inline">\(\sqrt\alpha\)</span>, a period <span
+class="math inline">\(2\pi/\sqrt\alpha\)</span> in units of <span
+class="math inline">\(1/r\)</span>, that is</p>
+<p><span class="math display">\[
+T = \frac{2\pi}{\sqrt{rd}} .
+\]</span></p>
+<p>Writing <span class="math inline">\(u=1+x\)</span>, <span
+class="math inline">\(v=1+y&#39;\)</span>, the linear equations <span
+class="math inline">\(\dot x=-y&#39;\)</span>, <span
+class="math inline">\(\dot y&#39;=\alpha x\)</span> give <span
+class="math inline">\(x=A\cos(\sqrt\alpha\,\tau)\)</span>, <span
+class="math inline">\(y&#39;=\sqrt\alpha\,A\sin(\sqrt\alpha\,\tau)\)</span>:
+the predator peaks a quarter of a period after the prey, as the rotifers
+after the algae. In the <span class="math inline">\((u,v)\)</span> plane
+the trajectories turn counterclockwise.</p>
+<h3 id="a-conserved-quantity">A conserved quantity</h3>
+<p>The linear analysis cannot tell whether the orbits close: the
+nonlinear terms could make them spiral slowly in or out (<a
+href="s1.html#back-to-nonlinear-systems">S1</a>). Here they close. Along
+a trajectory, <span class="math inline">\(v\)</span> can be seen as a
+function of <span class="math inline">\(u\)</span> (piecewise), with</p>
+<p><span class="math display">\[
+\frac{du}{dv} = \frac{u\,(1-v)}{\alpha v\,(u-1)} .
+\]</span></p>
+<p>The variables separate:</p>
+<p><span class="math display">\[
+\alpha\,\frac{u-1}{u}\,du = \frac{1-v}{v}\,dv ,
+\]</span></p>
+<p>and integrating from <span class="math inline">\((u_0,v_0)\)</span>
+to <span class="math inline">\((u,v)\)</span>,</p>
+<p><span class="math display">\[
+\boxed{\ E(u,v) = \alpha\,(u-\ln u) + (v-\ln v) = E(u_0,v_0)\ }
+\]</span></p>
+<p>at all times. Check: <span class="math inline">\(\dot
+E=\alpha(1-1/u)\dot u+(1-1/v)\dot
+v=\alpha(u-1)(1-v)+\alpha(v-1)(u-1)=0\)</span>.</p>
+<p><span class="math inline">\(E\)</span> has a single minimum, at <span
+class="math inline">\((1,1)\)</span>, and grows without bound towards
+the axes and towards infinity. Its level lines are closed curves around
+the fixed point, and a trajectory stays on the level line it started
+on:</p>
+<ul>
+<li>the populations oscillate forever;</li>
+<li>the frequency is set by the parameters, the amplitude by the initial
+condition: the further from the fixed point the start, the larger the
+oscillation;</li>
+<li>on a large orbit <span class="math inline">\(u-\ln u=\)</span> const
+forces <span class="math inline">\(u\)</span> down to exponentially
+small values: the prey spends long stretches near zero, and the period
+grows with the amplitude.</li>
+</ul>
+<div class="callout callout-figure">
+<p><span class="callout-title">Predator and prey</span></p>
+<p>From Lotka–Volterra to limit cycles. “Lotka–Volterra” (<span
+class="math inline">\(N_{\max}=\infty\)</span>, <span
+class="math inline">\(h=0\)</span>): closed orbits, whose size is set by
+the start (drag it). “Self-limited prey”: the orbits spiral in. With a
+handling time <span class="math inline">\(h&gt;0\)</span>, past the Hopf
+point the populations settle on a limit cycle, whatever the start.
+Units: <span class="math inline">\(r=\phi=y=1\)</span>.</p>
+<iframe class="widget" src="material/l12-predator-prey.html" title="L12-predator-prey" loading="lazy" style="display:block;width:100%;height:520px;border:0;margin:.6rem 0">
+</iframe>
+<script>if(!window.__widgetResize){window.__widgetResize=1;addEventListener('message',function(e){var h=e.data&&e.data.widgetHeight;if(!h)return;document.querySelectorAll('iframe.widget').forEach(function(f){if(f.contentWindow===e.source)f.style.height=h+'px';});});}</script>
+</div>
+<h3 id="like-a-frictionless-pendulum">Like a frictionless pendulum</h3>
+<p>The harmonic oscillator, <span class="math inline">\(\dot
+x=v\)</span>, <span class="math inline">\(\dot v=-\omega^2x\)</span>,
+does the same: dividing, <span
+class="math inline">\(\omega^2x\,dx=-v\,dv\)</span>, and</p>
+<p><span class="math display">\[
+E_{\text{osc}} = \tfrac12\omega^2x^2+\tfrac12v^2 = \text{const} .
+\]</span></p>
+<p>Quadratic instead of <span class="math inline">\(u-\ln u\)</span>, so
+the orbits are ellipses (<a
+href="s1.html#the-harmonic-oscillator">S1</a>). Close to its minimum
+<span class="math inline">\(E\)</span> is quadratic too: with <span
+class="math inline">\(u=1+x\)</span>, <span
+class="math inline">\(v=1+y&#39;\)</span>, <span
+class="math inline">\(E\simeq\text{const}+\tfrac12\alpha
+x^2+\tfrac12y&#39;^2\)</span>, ellipses with frequency <span
+class="math inline">\(\sqrt\alpha\)</span>, as from the Jacobian. Far
+from it, the orbits are deformed into the triangular shapes of the
+figure.</p>
+<p>The phenomenology is the same as a pendulum: oscillations whose
+amplitude is set by how hard you push. This is also their weakness. Any
+noise, a fluctuation in births or deaths, moves the populations from one
+level line to the next: the amplitude makes a random walk, until a deep
+minimum drives one of the two populations extinct (<a
+href="l2.html">L2</a>). A pendulum that keeps going for a year, as the
+rotifers do, is not what real pendulums do.</p>
+<h3 id="lotka-and-volterra">Lotka and Volterra</h3>
+<p>Vito Volterra was a mathematician in Rome. His son-in-law, the marine
+biologist Umberto D’Ancona, had compiled the catches landed at Adriatic
+ports, and found that the fraction of predatory fish (sharks and rays)
+increased during the First World War, when fishing was reduced. Volterra
+wrote this model to explain it (<a
+href="https://doi.org/10.1038/118558a0">Volterra 1926</a>; the
+explanation is in <a href="#who-controls-whom">Who controls whom</a>).
+Alfred Lotka, an American chemist and statistician, had written the same
+equations a few years before, as an example of oscillations in chemical
+and biological systems (<a
+href="https://doi.org/10.1073/pnas.6.7.410">Lotka 1920</a>; Lotka 1925),
+and Volterra later acknowledged it. In 1931 Volterra was one of the few
+Italian professors, about a dozen, who refused to swear allegiance to
+the fascist regime, and he lost his chair.</p>
+<h2 id="a-prey-with-a-carrying-capacity">A prey with a carrying
+capacity</h2>
+<p>Put back <span class="math inline">\(N_{\max}\)</span>. In the same
+variables,</p>
+<p><span class="math display">\[
+\frac{du}{d\tau} = u\,(1-\beta u-v) ,
+\qquad
+\frac{dv}{d\tau} = \alpha\,v\,(u-1) ,
+\qquad
+\beta = \frac{d}{y\phi N_{\max}} = \frac{N^*}{N_{\max}} .
+\]</span></p>
+<p><span class="math inline">\(\beta\)</span> compares the prey density
+the predator needs with the density the prey can reach alone.
+Lotka–Volterra is <span class="math inline">\(\beta=0\)</span>.</p>
+<h3 id="three-fixed-points">Three fixed points</h3>
+<p>Three fixed points: <span class="math inline">\((0,0)\)</span>; the
+prey alone at its carrying capacity, <span
+class="math inline">\((1/\beta,0)\)</span>; and coexistence, <span
+class="math inline">\((1,1-\beta)\)</span>, which exists only if <span
+class="math inline">\(\beta&lt;1\)</span>. The Jacobian is</p>
+<p><span class="math display">\[
+J=\begin{pmatrix} 1-2\beta u-v &amp; -u\\ \alpha v &amp;
+\alpha(u-1)\end{pmatrix}.
+\]</span></p>
+<ul>
+<li><span class="math inline">\((0,0)\)</span>: <span
+class="math inline">\(\operatorname{diag}(1,-\alpha)\)</span>, a saddle,
+as before.</li>
+<li>Prey alone, <span class="math inline">\((1/\beta,0)\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+J=\begin{pmatrix} -1 &amp; -1/\beta\\ 0 &amp;
+\alpha(1/\beta-1)\end{pmatrix}.
+\]</span></p>
+<p>Triangular, so the eigenvalues are on the diagonal: <span
+class="math inline">\(-1\)</span> (the prey returns to its carrying
+capacity) and <span class="math inline">\(\alpha(1/\beta-1)\)</span>,
+the growth rate of a few predators introduced into the prey at carrying
+capacity (<a href="l6.html#one-species-alone">L6</a>). The predator
+invades if <span class="math inline">\(\beta&lt;1\)</span>, that is
+<span class="math inline">\(N_{\max}&gt;N^*\)</span>. If the prey alone
+cannot reach the density the predator needs, the predator cannot
+persist: a lion arriving in a field with too few gazelles does not make
+it.<br />
+- Coexistence, <span class="math inline">\((1,1-\beta)\)</span>:</p>
+<p><span class="math display">\[
+J=\begin{pmatrix} -\beta &amp; -1\\ \alpha(1-\beta) &amp;
+0\end{pmatrix},
+\qquad
+\operatorname{tr}J=-\beta&lt;0 ,
+\qquad
+\det J=\alpha(1-\beta)&gt;0 :
+\]</span></p>
+<p>stable whenever it exists.</p>
+<p>As <span class="math inline">\(\beta\)</span> increases through 1,
+the coexistence point moves to the axis, meets the prey-alone point and
+they exchange stability: a transcritical bifurcation (<a
+href="l5.html">L5</a>). For <span
+class="math inline">\(\beta&lt;1\)</span> the predator persists, with
+<span class="math inline">\(v^*=1-\beta\)</span> decreasing as the
+carrying capacity of the prey decreases; for <span
+class="math inline">\(\beta&gt;1\)</span> it goes extinct.</p>
+<h3 id="damped-oscillations">Damped oscillations</h3>
+<p>The eigenvalues at coexistence are</p>
+<p><span class="math display">\[
+\lambda_\pm = -\frac\beta2 \pm i\sqrt{\alpha(1-\beta)-\frac{\beta^2}{4}}
+:
+\]</span></p>
+<p>for small <span class="math inline">\(\beta\)</span>, oscillations
+decaying at rate <span class="math inline">\(\beta/2\)</span> (in units
+of <span class="math inline">\(r\)</span>). However large the carrying
+capacity, the fixed point is now stable and the oscillations die out.
+The closed orbits of Lotka–Volterra disappear under an arbitrarily small
+change of the model: they are <em>structurally unstable</em>, a
+knife-edge like the equal <span class="math inline">\(R^*\)</span> of <a
+href="l11.html">L11</a>.</p>
+<p>It is the effect of friction on the pendulum. With <span
+class="math inline">\(\dot v=-\omega^2x-\gamma v\)</span> the Jacobian
+of the oscillator gets <span class="math inline">\(-\gamma\)</span> on
+its diagonal, as <span class="math inline">\(-\beta\)</span> here, and
+the energy is dissipated. Here the function that decreases is <span
+class="math inline">\(E\)</span> recentred on the new fixed point,</p>
+<p><span class="math display">\[
+L = \alpha\,(u-\ln u) + (v-v^*\ln v) ,
+\qquad v^*=1-\beta ,
+\qquad
+\frac{dL}{d\tau} = -\alpha\beta\,(u-1)^2 \le 0
+\]</span></p>
+<p>(exercise 5; <a href="https://doi.org/10.1007/BF00275063">Goh
+1976</a>). The original <span class="math inline">\(E\)</span> does not
+do it: <span
+class="math inline">\(dE/d\tau=-\alpha\beta\,u(u-1)\)</span>, which is
+positive when <span class="math inline">\(u&lt;1\)</span>. <span
+class="math inline">\(L\)</span> is a Lyapunov function, as in <a
+href="l6.html#many-species-with-symmetric-interactions">L6</a>: every
+trajectory goes to the coexistence point, spiralling, like a pendulum
+with friction.</p>
+<p>So a carrying capacity explains why oscillations should die out, not
+why they persist. Something is still missing.</p>
+<h3 id="who-controls-whom">Who controls whom</h3>
+<p>At coexistence, in the original units,</p>
+<p><span class="math display">\[
+N^* = \frac{d}{y\phi} ,
+\qquad
+V^* = \frac{r}{\phi}\left(1-\frac{N^*}{N_{\max}}\right) .
+\]</span></p>
+<p>The prey density is set by the predator’s equation, and the predator
+density by the prey’s equation. Hence:</p>
+<ul>
+<li><strong>Feed the prey</strong> (more light for the algae, more
+glucose for the bacteria: larger <span
+class="math inline">\(N_{\max}\)</span>). Alone, the prey would
+increase. With the predator, the prey does not change, and the predator
+increases.</li>
+<li><strong>Kill the prey</strong> (lower <span
+class="math inline">\(r\)</span>): the predator decreases, not the
+prey.</li>
+<li><strong>Kill the predator</strong> (larger <span
+class="math inline">\(d\)</span>): the prey increases. This is why
+removing top predators has large effects: fishing sharks, or the
+disappearance of large predators from the Alps, releases whatever they
+eat.</li>
+</ul>
+<p>This is <em>top-down</em> control. And killing both at the same rate
+<span class="math inline">\(\delta\)</span> (fishing, or a higher
+dilution in a chemostat), <span class="math inline">\(r\to
+r-\delta\)</span> and <span class="math inline">\(d\to
+d+\delta\)</span>: <span class="math inline">\(N^*\)</span> increases
+and <span class="math inline">\(V^*\)</span> decreases. The prey gains,
+the predator loses. This is <em>Volterra’s principle</em>, and
+D’Ancona’s observation: less fishing during the war, more predators in
+the catches. The same logic says that a pesticide killing a pest and its
+enemies alike can increase the pest (exercise 6).</p>
+<p>Bohannan &amp; Lenski ran their chemostats at two glucose levels, 0.1
+and 0.5 mg/L, three replicates each, and took the mean and the
+coefficient of variation of each population before resistant mutants
+appeared (their Fig. 4, read off the bars):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>glucose (mg/L)</th>
+<th><em>E. coli</em> (per ml)</th>
+<th>T4 (per ml)</th>
+<th>CV <em>E. coli</em></th>
+<th>CV T4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td><span class="math inline">\(5.0\times10^4\)</span></td>
+<td><span class="math inline">\(1.5\times10^5\)</span></td>
+<td>79%</td>
+<td>107%</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td><span class="math inline">\(8.0\times10^4\)</span></td>
+<td><span class="math inline">\(2.1\times10^6\)</span></td>
+<td>190%</td>
+<td>159%</td>
+</tr>
+</tbody>
+</table>
+<p>Five times more glucose: 14 times more phages, 1.6 times more
+bacteria. Top-down control, roughly. But at high glucose the populations
+fluctuate more, not less: enrichment destabilizes them.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Low glucose</span></p>
+<p>Same as the phage figure above, with 0.1 mg/L of glucose in the
+inflow (Fig. 3A, digitized). Resistant mutants appear only after 480
+hours.</p>
+<p><img src="material/l12-bl-data-low.png" /></p>
+</div>
+<h2 id="a-predator-that-saturates">A predator that saturates</h2>
+<p>Put back the handling time, <span
+class="math inline">\(h&gt;0\)</span>. Now it is convenient to measure
+the prey in units of <span class="math inline">\(1/(\phi h)\)</span>,
+the density at which a predator spends as long handling as
+searching:</p>
+<p><span class="math display">\[
+\tau = rt ,
+\qquad
+u = \phi h\,N ,
+\qquad
+v = \frac{\phi}{r}\,V ,
+\qquad
+\kappa = \phi h\,N_{\max} ,
+\qquad
+\alpha = \frac{d}{r} ,
+\qquad
+m = \frac{y}{hd} .
+\]</span></p>
+<p><span class="math display">\[
+\boxed{\ \frac{du}{d\tau} = u\left(1-\frac{u}{\kappa}\right) -
+\frac{uv}{1+u} ,
+\qquad
+\frac{dv}{d\tau} = \alpha\,v\left(\frac{m\,u}{1+u}-1\right)\ }
+\]</span></p>
+<p>This is the model of <a
+href="https://doi.org/10.1086/282272">Rosenzweig &amp; MacArthur
+1963</a>. <span class="math inline">\(\kappa\)</span> is the carrying
+capacity of the prey, and <span class="math inline">\(m\)</span> is the
+ratio between the largest birth rate of the predator, <span
+class="math inline">\(y/h\)</span> (when prey are unlimited), and its
+death rate <span class="math inline">\(d\)</span>. If <span
+class="math inline">\(m&lt;1\)</span> the predator cannot grow even on
+unlimited prey, and everything is trivial: we take <span
+class="math inline">\(m&gt;1\)</span>.</p>
+<h3 id="fixed-points-with-saturation">Fixed points with saturation</h3>
+<p>The same structure as before: <span
+class="math inline">\((0,0)\)</span>; the prey alone, <span
+class="math inline">\((\kappa,0)\)</span>; and coexistence <span
+class="math inline">\((u^*,v^*)\)</span>, where both brackets
+vanish:</p>
+<p><span class="math display">\[
+\frac{m\,u^*}{1+u^*}=1 \ \Rightarrow\ u^* = \frac{1}{m-1} ,
+\qquad
+v^* = \left(1-\frac{u^*}{\kappa}\right)(1+u^*) .
+\]</span></p>
+<p><span class="math inline">\(u^*\)</span> depends only on the
+predator: top-down control does not depend on the functional response.
+In the original units, <span
+class="math inline">\(N^*=d/(\phi(y-hd))\)</span>.</p>
+<h3 id="three-regimes">Three regimes</h3>
+<p>The Jacobian is</p>
+<p><span class="math display">\[
+J=\begin{pmatrix} 1-\dfrac{2u}{\kappa}-\dfrac{v}{(1+u)^2} &amp;
+-\dfrac{u}{1+u}\\[8pt] \alpha\,\dfrac{m\,v}{(1+u)^2} &amp;
+\alpha\left(\dfrac{m\,u}{1+u}-1\right)\end{pmatrix}.
+\]</span></p>
+<p><strong>Prey alone</strong>, <span
+class="math inline">\((\kappa,0)\)</span>: triangular, with eigenvalues
+<span class="math inline">\(-1\)</span> and <span
+class="math inline">\(\alpha\bigl(m\kappa/(1+\kappa)-1\bigr)\)</span>.
+Stable, so the predator cannot invade, if</p>
+<p><span class="math display">\[
+\kappa &lt; \frac{1}{m-1} = u^* .
+\]</span></p>
+<p><strong>Coexistence.</strong> Using the two fixed-point
+conditions,</p>
+<p><span class="math display">\[
+J=\begin{pmatrix} \dfrac{u^*\,(\kappa-1-2u^*)}{\kappa\,(1+u^*)} &amp;
+-\dfrac{u^*}{1+u^*}\\[8pt] \dfrac{\alpha\,v^*}{u^*(1+u^*)} &amp;
+0\end{pmatrix},
+\qquad
+\det J = \frac{\alpha\,v^*}{(1+u^*)^2} &gt; 0 .
+\]</span></p>
+<p>The determinant is always positive, so the trace decides: stable
+if</p>
+<p><span class="math display">\[
+\kappa &lt; 1+2u^* = \frac{m+1}{m-1} .
+\]</span></p>
+<p>Two terms compete in <span class="math inline">\(J_{11}\)</span>.
+Self-limitation (<span class="math inline">\(-u/\kappa\)</span>): more
+prey, slower prey growth, stabilizing. Saturation of the predator: more
+prey, a smaller fraction of them eaten (safety in numbers),
+destabilizing.</p>
+<p><strong>Three regimes</strong>, as the carrying capacity of the prey
+increases:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>carrying capacity</th>
+<th>stable fixed point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>predator cannot invade</td>
+<td><span class="math inline">\(\kappa&lt;\dfrac{1}{m-1}\)</span></td>
+<td>prey alone, <span class="math inline">\((\kappa,0)\)</span></td>
+</tr>
+<tr>
+<td>coexistence</td>
+<td><span
+class="math inline">\(\dfrac{1}{m-1}&lt;\kappa&lt;\dfrac{m+1}{m-1}\)</span></td>
+<td><span class="math inline">\((u^*,v^*)\)</span></td>
+</tr>
+<tr>
+<td>?</td>
+<td><span class="math inline">\(\kappa&gt;\dfrac{m+1}{m-1}\)</span></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>The first two are the phenomenology of the previous section. In the
+third, no fixed point is stable: what do the populations do?</p>
+<p><strong>The nullclines</strong> give the same result in one picture.
+The predator nullcline is the vertical line <span
+class="math inline">\(u=u^*\)</span>. The prey nullcline, <span
+class="math inline">\(v=(1-u/\kappa)(1+u)\)</span>, is a parabola with
+its maximum (the hump) at <span
+class="math inline">\(u=(\kappa-1)/2\)</span>. The coexistence point is
+stable when the predator nullcline crosses the prey nullcline to the
+right of the hump, <span
+class="math inline">\(u^*&gt;(\kappa-1)/2\)</span>, and unstable to the
+left: the graphical criterion of Rosenzweig and MacArthur. In the
+interactive figure above, move <span
+class="math inline">\(N_{\max}\)</span> (which is <span
+class="math inline">\(\kappa\)</span> in units of <span
+class="math inline">\(1/(\phi h)\)</span>) with <span
+class="math inline">\(h&gt;0\)</span>.</p>
+<h2 id="limit-cycles">Limit cycles</h2>
+<p>In the third regime, <span
+class="math inline">\(\kappa&gt;(m+1)/(m-1)\)</span>, all three fixed
+points are unstable: <span class="math inline">\((0,0)\)</span> and
+<span class="math inline">\((\kappa,0)\)</span> are saddles, and the
+coexistence point is an unstable spiral. Where do the populations
+go?</p>
+<h3 id="the-populations-stay-bounded">The populations stay bounded</h3>
+<p>One possibility is that they simply grow without bound: exponential
+growth has no stable fixed point either. We rule it out first. Take</p>
+<p><span class="math display">\[
+W = \alpha m\,u + v ,
+\]</span></p>
+<p>a family of parallel lines in the <span
+class="math inline">\((u,v)\)</span> plane, further from the origin as
+<span class="math inline">\(W\)</span> grows. Along a trajectory,</p>
+<p><span class="math display">\[
+\frac{dW}{d\tau} = \alpha m\,u\left(1-\frac{u}{\kappa}\right)-\alpha
+m\,\frac{uv}{1+u}+\alpha m\,\frac{uv}{1+u}-\alpha v = \alpha
+m\,u\left(1-\frac{u}{\kappa}\right)-\alpha v .
+\]</span></p>
+<p>The predation terms cancel: what the prey loses, the predator gains
+(with the yield absorbed in the units). Writing <span
+class="math inline">\(\alpha v=\alpha W-\alpha^2m\,u\)</span>,</p>
+<p><span class="math display">\[
+\frac{dW}{d\tau} = -\alpha W + \alpha
+m\,u\left(1+\alpha-\frac{u}{\kappa}\right) \le -\alpha W + C ,
+\qquad
+C = \frac{\alpha m\kappa(1+\alpha)^2}{4} ,
+\]</span></p>
+<p>since the second term is a parabola in <span
+class="math inline">\(u\)</span>, bounded from above by its maximum. So
+whenever <span class="math inline">\(W&gt;C/\alpha\)</span>, <span
+class="math inline">\(W\)</span> decreases: trajectories cross every
+line far enough from the origin inwards. The axes are invariant (a
+population at zero stays at zero), so the triangle <span
+class="math inline">\(u,v\ge0\)</span>, <span
+class="math inline">\(\alpha m\,u+v\le C/\alpha\)</span> is a
+<em>trapping region</em>: trajectories enter it and never leave (board
+9.1).</p>
+<h3 id="nullclines-and-the-direction-of-the-flow">Nullclines and the
+direction of the flow</h3>
+<p>Inside the triangle, the nullclines tell where the flow goes (<a
+href="l6.html#nullclines">L6</a>).</p>
+<ul>
+<li><span class="math inline">\(dv/d\tau=0\)</span> on <span
+class="math inline">\(v=0\)</span> and on the vertical line <span
+class="math inline">\(u=u^*\)</span>. Left of it the predator decreases,
+right of it it increases.</li>
+<li><span class="math inline">\(du/d\tau=0\)</span> on <span
+class="math inline">\(u=0\)</span> and on the parabola <span
+class="math inline">\(v=(1-u/\kappa)(1+u)\)</span>, which vanishes at
+<span class="math inline">\(u=\kappa\)</span> and has its hump at <span
+class="math inline">\(u=(\kappa-1)/2\)</span>. Below it the prey
+increases, above it it decreases.</li>
+</ul>
+<p>In the third regime the vertical line crosses the parabola to the
+left of the hump. The two nullclines cut the triangle into four regions,
+and in each the flow points to the next one: below the parabola and
+right of <span class="math inline">\(u^*\)</span> both increase (up and
+right); above it and right of <span class="math inline">\(u^*\)</span>
+the prey decreases (up and left); above it and left of <span
+class="math inline">\(u^*\)</span> both decrease (down and left); below
+it and left of <span class="math inline">\(u^*\)</span> the prey
+increases (down and right). The flow turns counterclockwise around the
+coexistence point.</p>
+<p>Putting the pieces together: the trajectories are bounded, they
+cannot settle on a fixed point (none is stable), and they keep
+turning.</p>
+<h3 id="a-limit-cycle">A limit cycle</h3>
+<p>Integrating the equations (interactive figure, “limit cycle”), the
+trajectories starting near the coexistence point spiral out, those
+starting far from it spiral in, and all of them end on the same closed
+orbit: a <em>limit cycle</em>.</p>
+<p>It is a new kind of long-term behaviour. In all the models so far,
+waiting long enough, the populations settled on a fixed point. Here they
+settle on a closed curve, whatever the start, and keep moving along it.
+Compared with the closed orbits of Lotka–Volterra, which are the orbits
+of a frictionless pendulum:</p>
+<ul>
+<li>the period and also the amplitude are set by the parameters, not by
+the initial condition;</li>
+<li>the cycle is stable: after a kick the populations come back to the
+same cycle, while a pendulum kicked onto a larger orbit stays
+there;</li>
+<li>it is structurally stable: a small change of the model (say, a small
+extra term cubic in <span class="math inline">\(u\)</span>) deforms the
+cycle and does not destroy it, while the neutral cycles of
+Lotka–Volterra are destroyed by any carrying capacity, however
+large.</li>
+</ul>
+<p>There is no conserved quantity here. A conserved quantity would
+confine each trajectory to its own level line, and the amplitude would
+depend on the start, as in Lotka–Volterra.</p>
+<p>The year of cycles of Blasius et al. (first figures) behaves this
+way. In the authors’ description, regular stretches with a fixed phase
+difference between predator and prey alternate with shorter irregular
+ones, with a strong tendency to return to the regular regime; according
+to their model, noise is enough to produce the alternation. Kicked off,
+a limit cycle comes back. Neutral cycles would not come back: noise
+would move the populations from one level line of <span
+class="math inline">\(E\)</span> to the next, until a deep minimum ends
+them.</p>
+<h3 id="poincarébendixson">Poincaré–Bendixson</h3>
+<p>That a limit cycle exists does not need the simulation. Two
+trajectories of an autonomous system cannot cross: at the crossing point
+the same <span class="math inline">\((u,v)\)</span> would have two
+different velocities. In the plane this leaves little room. The <a
+href="https://en.wikipedia.org/wiki/Poincar%C3%A9%E2%80%93Bendixson_theorem">Poincaré–Bendixson
+theorem</a> (Strogatz 7.3): a trajectory that stays in a bounded region
+of the plane and does not approach a fixed point approaches a closed
+orbit. Here the trajectory is trapped in the triangle; it cannot
+approach the coexistence point, which repels, nor the two saddles on the
+axes, whose attracting directions are the axes themselves. So there is
+at least one limit cycle.</p>
+<p>At least one: the theorem does not say how many. For this model there
+is exactly one (<a href="https://doi.org/10.1137/0512047">Cheng
+1981</a>), which is why every start ends on the same cycle.</p>
+<h3 id="when-cycles-are-impossible">When cycles are impossible</h3>
+<p>Ruling out closed orbits is often easier than finding them (board
+9.3; Strogatz 7.2).</p>
+<ul>
+<li><strong>One dimension</strong>: no oscillations at all, the
+trajectories are monotonic (<a
+href="l4.html#graphical-method-for-long-term-behavior">L4</a>). At least
+two dimensions are needed to turn around a point.</li>
+<li><strong>A potential</strong>, <span class="math inline">\(\dot
+x_i=-\partial U/\partial x_i\)</span>. The dynamics goes down the
+gradient of <span class="math inline">\(U\)</span>, so <span
+class="math inline">\(\dot U=-|\nabla U|^2&lt;0\)</span>, while along a
+closed orbit <span class="math inline">\(U\)</span> would have to come
+back to its initial value (exercise 9). Limit cycles exist only in
+systems that are not gradient descents.</li>
+<li><strong>A Lyapunov function</strong>, a function of the state that
+decreases along every trajectory: same argument. The competition of <a
+href="l6.html#many-species-with-symmetric-interactions">L6</a> and the
+prey with a carrying capacity above have one.</li>
+<li><strong>Dulac’s criterion</strong>: if for some <span
+class="math inline">\(g(x)&gt;0\)</span> the divergence <span
+class="math inline">\(\nabla\cdot(g\,\dot{\vec x})\)</span> has a
+constant sign in a simply connected region of the plane, there is no
+closed orbit in it: the area enclosed by an orbit would have to be both
+preserved by the flow and contracted (exercise 5).</li>
+</ul>
+<h3 id="hopf-bifurcation">Hopf bifurcation</h3>
+<p>Whatever was done for fixed points can be done for cycles. A limit
+cycle can be stable, as here, unstable (trajectories near it move away),
+or stable from one side only; there can be several; and cycles can
+appear, disappear and change stability as parameters change, in
+bifurcations of their own.</p>
+<p>The point <span class="math inline">\(\kappa_H=(m+1)/(m-1)\)</span>
+is a bifurcation of a kind we had not met. On one side there is a stable
+fixed point. On the other the fixed point is unstable and surrounded by
+a stable limit cycle, whose amplitude goes to zero at the bifurcation:
+the cycle is born from the fixed point. This is a <em>Hopf
+bifurcation</em> (board 9.4; Strogatz 8.2). In a transcritical
+bifurcation two fixed points meet and exchange stability; here a fixed
+point hands its stability to a cycle.</p>
+<p>At <span class="math inline">\(\kappa_H\)</span> the trace of the
+Jacobian vanishes while the determinant stays positive, so the two
+complex eigenvalues <span
+class="math inline">\(\lambda=\operatorname{tr}J/2\pm i\sqrt{\det
+J-(\operatorname{tr}J)^2/4}\)</span> cross the imaginary axis, with
+frequency (in units of <span class="math inline">\(r\)</span>)</p>
+<p><span class="math display">\[
+\omega_H^2 = \det J = \frac{\alpha\,v^*}{(1+u^*)^2} =
+\alpha\,\frac{1-u^*/\kappa_H}{1+u^*} .
+\]</span></p>
+<p>Close to the bifurcation, in polar coordinates around the fixed
+point, the dynamics takes the normal form</p>
+<p><span class="math display">\[
+\dot\rho = \mu\rho - \rho^3 ,
+\qquad
+\dot\theta = \omega_H + \dots ,
+\qquad
+\mu\propto\kappa-\kappa_H .
+\]</span></p>
+<p>For <span class="math inline">\(\mu&lt;0\)</span> the amplitude
+decays; for <span class="math inline">\(\mu&gt;0\)</span> it grows from
+zero and saturates at <span
+class="math inline">\(\rho=\sqrt\mu\)</span>: a cycle with amplitude
+<span class="math inline">\(\propto\sqrt{\kappa-\kappa_H}\)</span> and
+period <span class="math inline">\(2\pi/\omega_H\)</span>. This is the
+<em>supercritical</em> case, the one of this model. In the
+<em>subcritical</em> case, <span
+class="math inline">\(\dot\rho=\mu\rho+\rho^3-\rho^5\)</span>, the
+system jumps to a large cycle, and stays on it when <span
+class="math inline">\(\mu\)</span> is brought back below zero:
+hysteresis, as at the folds of <a href="l5.html">L5</a>. Bifurcations
+that involve cycles only (two cycles merging and disappearing, for
+instance) are called <em>global</em> bifurcations.</p>
+<h3 id="enrichment">Enrichment</h3>
+<p>Feed the prey, increasing <span
+class="math inline">\(\kappa\)</span>. While the coexistence point is
+stable, the prey stays at <span class="math inline">\(u^*\)</span>,
+which does not depend on <span class="math inline">\(\kappa\)</span>,
+and all the extra food goes to the predator, <span
+class="math inline">\(v^*\)</span> (top-down control, as in <a
+href="#who-controls-whom">Who controls whom</a>). Beyond <span
+class="math inline">\(\kappa_H\)</span> enrichment does more: it
+destabilizes. The populations cycle, with an amplitude that grows with
+<span class="math inline">\(\kappa\)</span>; at large <span
+class="math inline">\(\kappa\)</span> the prey minimum becomes
+exponentially small (last panel of the interactive figure), and a
+population with a few individuals at the bottom of each cycle can be
+lost (<a href="l2.html">L2</a>). Feeding the prey can kill the predator,
+and the prey with it: the <em>paradox of enrichment</em> (<a
+href="https://doi.org/10.1126/science.171.3969.385">Rosenzweig
+1971</a>).</p>
+<p>Increasing the predator mortality goes the other way: a larger <span
+class="math inline">\(d\)</span> lowers <span
+class="math inline">\(m\)</span>, raises <span
+class="math inline">\(u^*\)</span> and with it <span
+class="math inline">\(\kappa_H\)</span>. Enrichment destabilizes and
+predator mortality stabilizes. The phage chemostats agree with the first
+half: more glucose, larger fluctuations.</p>
+<h2 id="chaos-with-many-predators-and-prey">Chaos with many predators
+and prey</h2>
+<h3 id="a-plankton-food-web">A plankton food web</h3>
+<p>Real food webs have more than two levels. <a
+href="https://doi.org/10.1038/nature06512">Benincà et al. 2008</a>
+filled a container with 90 litres of water and 10 cm of sediment from
+the Baltic Sea, and kept it in the laboratory at about 20 °C, with a
+fixed light regime (16 hours of light a day) and no external changes,
+for more than eight years. The system is closed except for light: what
+dies becomes detritus, and bacteria recycle it into nutrients. Twice a
+week they counted ten functional groups:</p>
+<ul>
+<li>phytoplankton, growing on light and nutrients: picophytoplankton,
+nanophytoplankton, filamentous diatoms;</li>
+<li>herbivores eating the phytoplankton: protozoa, rotifers, calanoid
+copepods;</li>
+<li>cyclopoid copepods, predators of rotifers and protozoa;</li>
+<li>the recyclers: bacteria, and two detritivores (ostracods,
+harpacticoid copepods);</li>
+</ul>
+<p>and the nutrients (nitrogen, phosphorus). Many predators and many
+prey, competing with each other and eating each other.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Phytoplankton</span></p>
+<p>Biomass of picophytoplankton (black) and nanophytoplankton (orange),
+log scale; zeros not drawn. Data: Benincà et al. 2008, as released with
+Benincà et al. 2009.</p>
+<p><img src="material/l12-beninca-phyto.png" /></p>
+</div>
+<div class="callout callout-figure">
+<p><span class="callout-title">Two herbivores</span></p>
+<p>Rotifers (blue) and calanoid copepods (green), same experiment. Gaps
+are counts below detection.</p>
+<p><img src="material/l12-beninca-zoo.png" /></p>
+</div>
+<div class="callout callout-figure">
+<p><span class="callout-title">One year of it</span></p>
+<p>Nanophytoplankton (orange) and two of its grazers, rotifers (blue)
+and calanoid copepods (green), days 1000–1365.</p>
+<p><img src="material/l12-beninca-window.png" /></p>
+</div>
+<p>Under constant conditions, all groups fluctuate over orders of
+magnitude, with no apparent regularity, even over a single year. Is this
+noise, or something the interactions themselves produce?</p>
+<h3 id="a-food-chain">A food chain</h3>
+<p>The simplest step beyond one predator and one prey: add a predator of
+the predator (<a href="https://doi.org/10.2307/1940591">Hastings &amp;
+Powell 1991</a>). A prey <span class="math inline">\(x\)</span> growing
+logistically (grass), a predator <span class="math inline">\(y\)</span>
+eating it (the gazelle), a top predator <span
+class="math inline">\(z\)</span> eating the predator (the lion), each
+predator with a type II response. In units where the prey has growth
+rate 1 and carrying capacity 1,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{dx}{dt} &amp;= x(1-x) - \frac{a_1x}{1+b_1x}\,y ,\\
+\frac{dy}{dt} &amp;= \frac{a_1x}{1+b_1x}\,y - \frac{a_2y}{1+b_2y}\,z -
+d_1y ,\\
+\frac{dz}{dt} &amp;= \frac{a_2y}{1+b_2y}\,z - d_2z ,
+\end{aligned}
+\]</span></p>
+<p>with <span class="math inline">\(a_1=5\)</span>, <span
+class="math inline">\(b_1=3\)</span>, <span
+class="math inline">\(a_2=0.1\)</span>, <span
+class="math inline">\(b_2=2\)</span>, <span
+class="math inline">\(d_1=0.4\)</span>, <span
+class="math inline">\(d_2=0.01\)</span>. Without the top predator (<span
+class="math inline">\(a_2=0\)</span>) it is the model of the previous
+sections, with <span class="math inline">\(\kappa=b_1=3\)</span> and
+<span class="math inline">\(m=a_1/(b_1d_1)\approx4.2\)</span>, so <span
+class="math inline">\(\kappa_H=(m+1)/(m-1)\approx1.6\)</span>: prey and
+predator alone cycle, with a period of about 20 (in units of <span
+class="math inline">\(1/r\)</span>). The predator and the top predator
+make a second oscillator, slower (<span
+class="math inline">\(d_2=0.01\)</span>). Two pairs that want to
+oscillate with different frequencies, coupled nonlinearly:</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Prey, predator, top predator</span></p>
+<p>The food chain of Hastings &amp; Powell 1991, integrated here with
+their parameters, on the attractor. Fast cycles of prey (black) and
+predator (orange), modulated by the slow cycles of the top predator
+(blue, right axis). It looks periodic, but between two large peaks there
+are sometimes two small ones and sometimes three, and no stretch exactly
+repeats.</p>
+<p><img src="material/l12-hp-timeseries.png" /></p>
+</div>
+<div class="callout callout-figure">
+<p><span class="callout-title">A strange attractor</span></p>
+<p>The same trajectory, after the transient, over 6,000 time units, in
+the space of the three populations: the “teacup” of Hastings &amp;
+Powell. It never passes twice through the same point, it does not fill
+the space, and it does not close on a cycle.</p>
+<p><img src="material/l12-hp-attractor.png" /></p>
+</div>
+<h3 id="attractors">Attractors</h3>
+<p>What the trajectory approaches after a long time, forgetting the
+start, is an <em>attractor</em>: a set of points of the state space that
+is</p>
+<ul>
+<li><strong>invariant</strong>: starting in it, the trajectory stays in
+it;</li>
+<li><strong>minimal</strong>: no smaller subset is invariant;</li>
+<li><strong>attractive</strong>: trajectories starting close enough get
+closer and closer to it.</li>
+</ul>
+<p>A stable fixed point is an attractor (a single point), and so is a
+stable limit cycle (a closed curve; remove any point and it is no longer
+invariant). The teacup is a third kind, a <em>strange</em> or
+<em>chaotic</em> attractor. It differs from the other two in two
+ways:</p>
+<ul>
+<li>it is <strong>aperiodic</strong>: a fixed point is a cycle of period
+zero, a limit cycle has a finite period, a strange attractor has
+none;</li>
+<li>it is <strong>sensitive to initial conditions</strong>.</li>
+</ul>
+<p>Its dimension is not an integer: the strange attractors of
+three-dimensional systems are fractal sets, thicker than a surface and
+thinner than a volume.</p>
+<h3 id="sensitive-dependence-on-initial-conditions">Sensitive dependence
+on initial conditions</h3>
+<p>Start two copies of the food chain with prey densities that differ by
+<span class="math inline">\(10^{-6}\)</span> (the populations are of
+order 1 to 10). Near a stable fixed point their distance would shrink to
+zero; on a limit cycle it would stay small, the two trajectories cycling
+together, perhaps with a small delay. Here:</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Two starts <span
+class="math inline">\(10^{-6}\)</span> apart</span></p>
+<p>The top predator along the two trajectories. They coincide for about
+1,800 time units, then go their own ways.</p>
+<p><img src="material/l12-hp-twostarts.png" /></p>
+</div>
+<p>The distance grows exponentially, on average,</p>
+<p><span class="math display">\[
+|\delta(t)| \simeq |\delta(0)|\,e^{\lambda t} ,
+\]</span></p>
+<p>until it is as large as the attractor itself; from then on the two
+trajectories are at independent points of the attractor, and the
+distance fluctuates around a plateau. <span
+class="math inline">\(\lambda\)</span> is the largest <em>Lyapunov
+exponent</em>: negative near a stable fixed point, zero along a limit
+cycle (a shift along the cycle neither grows nor decays), positive for
+chaos.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Exponential divergence</span></p>
+<p>Distance between the two trajectories of the previous figure, log
+scale. Dashed: <span class="math inline">\(10^{-6}e^{\lambda t}\)</span>
+with <span class="math inline">\(\lambda=0.0074\)</span>, the largest
+Lyapunov exponent computed here (renormalizing two nearby trajectories
+every time unit, over 20,000 time units). The wiggles are the cycles;
+the slope is the exponent.</p>
+<p><img src="material/l12-hp-divergence.png" /></p>
+</div>
+<p>After a time of order <span class="math inline">\(1/\lambda\)</span>
+the trajectory has lost the memory of where it started. If the state is
+known with an error <span class="math inline">\(\delta(0)\)</span>, and
+a prediction is useful while the error is below <span
+class="math inline">\(\Delta\)</span>, it is useful for</p>
+<p><span class="math display">\[
+t_{\text{pred}} \simeq \frac{1}{\lambda}\,\ln\frac{\Delta}{\delta(0)} .
+\]</span></p>
+<p>The logarithm is the bad news: measuring the initial state a thousand
+times better buys only <span
+class="math inline">\(\ln1000/\lambda\approx7/\lambda\)</span> more
+time. Here <span class="math inline">\(1/\lambda\approx135\)</span> time
+units, about 7 periods of the fast cycle.</p>
+<h3 id="telling-a-cycle-from-chaos">Telling a cycle from chaos</h3>
+<p>There is no general theorem that says “here there is a limit cycle”
+or “here there is chaos”, except Poincaré–Bendixson in the plane. In
+practice:</p>
+<ul>
+<li>find the fixed points and their stability: a stable fixed point
+attracts at least the trajectories close to it;</li>
+<li>if a potential or a Lyapunov function exists, there are neither
+cycles nor chaos (along a cycle, or on a strange attractor, the
+trajectory comes back arbitrarily close to where it was, and a function
+that always decreases cannot do that);</li>
+<li>otherwise, simulate: wait for the transient to die out, then check
+whether the trajectory repeats itself (a cycle) or not, and whether two
+nearby starts separate (chaos).</li>
+</ul>
+<p>Chaos needs at least three dimensions: in the plane a bounded
+trajectory that keeps moving, without crossing itself, can only end on a
+cycle. In three dimensions it can keep winding forever without touching
+itself. It does not need complicated equations: three variables with
+quadratic terms are enough (the Lorenz equations, Strogatz ch. 9).</p>
+<h3 id="chaos-in-the-plankton-food-web">Chaos in the plankton food
+web</h3>
+<p>Back to the plankton. Benincà et al. analysed 2,319 days (690 points
+per group) of the experiment above:</p>
+<ul>
+<li>the abundances fluctuated with many periodicities;
+picophytoplankton, rotifers and calanoids mostly with about 30 days, as
+expected for plankton predator–prey cycles;</li>
+<li>the correlations follow the food web: negative between grazers and
+their food (protozoa with picophytoplankton, rotifers and calanoids with
+nanophytoplankton), negative between competing phytoplankton;</li>
+<li>forecasts from a nonlinear model fitted to the data were good a few
+days ahead (<span class="math inline">\(R^2=0.7\)</span>–<span
+class="math inline">\(0.9\)</span>) and lost most of their skill at
+15–30 days, only slightly longer than a weather forecast;</li>
+<li>nearby states in the reconstructed dynamics separated exponentially,
+with Lyapunov exponents of almost the same value for all nine groups
+where it could be computed, <span
+class="math inline">\(\lambda\approx0.057\)</span> per day (s.d. 0.005),
+and a global exponent of 0.04 per day (lower bound 0.03) from a model of
+the whole web.</li>
+</ul>
+<p><span class="math inline">\(1/\lambda\approx17\)</span>–<span
+class="math inline">\(25\)</span> days, consistent with the horizon of
+predictability, which corresponds to 5–15 plankton generations. The
+fluctuations come from the interactions within the food web, not from
+the environment, which was kept constant. The community persisted for
+hundreds of generations without settling: persistence does not need a
+stable equilibrium. Chaos of this kind may also help many plankton
+species coexist on few resources (the paradox of the plankton, L17 of
+the plan). A reproduction of the analysis from the raw data (<a
+href="https://doi.org/10.5281/zenodo.50213">Petchey, Plebani &amp;
+Pennekamp 2016</a>) recovered the positive exponents (mean 0.060 per
+day) and the decay of predictability.</p>
+<h2
+id="additional-material.-crossing-the-hopf-bifurcation-in-a-chemostat">Additional
+material. Crossing the Hopf bifurcation in a chemostat</h2>
+<p>A chemostat is a convenient place to look for a Hopf bifurcation: the
+dilution rate is a knob, and it acts in both directions. It raises the
+supply of resource (enrichment, destabilizing) and the mortality of
+everything in the vessel (stabilizing).</p>
+<p><a href="https://doi.org/10.1126/science.290.5495.1358">Fussmann et
+al. 2000</a> grew rotifers (<em>Brachionus calyciflorus</em>) eating
+green algae (<em>Chlorella vulgaris</em>) in nitrogen-limited
+chemostats, 380 ml at 25 °C, counted daily. Their model is the chain
+nitrogen → algae → rotifers, both steps with a type II response, the
+nitrogen as an explicit variable, plus an aging of the rotifers that
+lowers their fecundity. With the parameters they measured or took from
+the literature, at 80 µmol/L of nitrate in the inflow, the model
+predicts an equilibrium at low dilution, cycles in between, an
+equilibrium again at high dilution, and the rotifers washed out above
+about 1.4 per day.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">The model across the dilution
+rate</span></p>
+<p>Minima and maxima of the rotifers (orange, left axis) and of the
+algae (black, right axis) on the attractor, from the model of Fussmann
+et al. 2000 (their Eqs. 1–4 and parameters, integrated here; their Fig.
+1B). Dashed: the two Hopf bifurcations, at <span
+class="math inline">\(\delta=0.16\)</span> and <span
+class="math inline">\(0.96\)</span> per day.</p>
+<p><img src="material/l12-fussmann-model.png" /></p>
+</div>
+<p>They ran 14 chemostats at 14 dilution rates, and measured how much
+each pair of populations fluctuated (the coefficient of variation after
+day 20, corrected for counting error). Up to <span
+class="math inline">\(0.32\)</span> per day, and at <span
+class="math inline">\(1.15\)</span>, <span
+class="math inline">\(1.24\)</span> and <span
+class="math inline">\(1.37\)</span> per day, CV below 18%: an
+equilibrium, with noise. Between <span
+class="math inline">\(0.64\)</span> and <span
+class="math inline">\(1.0\)</span> per day, CV between 29% and 65%:
+cycles. At <span class="math inline">\(1.15\)</span> and <span
+class="math inline">\(1.17\)</span> per day one run was at equilibrium
+and one cycled, which puts the second bifurcation there. Both
+bifurcations fall at somewhat higher dilution than in the model, but the
+sequence (equilibrium, cycles, equilibrium) is the predicted one.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Cycles only at intermediate
+dilution</span></p>
+<p>Coefficient of variation of algae (black) and rotifers (orange) in
+each chemostat at 80 µmol/L nitrate, against the dilution rate. Data:
+Fussmann et al. 2000, Fig. 3 (extracted from the PDF). Shaded: where the
+model cycles.</p>
+<p><img src="material/l12-fussmann-cv.png" /></p>
+</div>
+<p>The paradox of enrichment showed up too. In four more chemostats with
+514 µmol/L of nitrate, at <span
+class="math inline">\(\delta=0.44\)</span> per day, the rotifers grazed
+the algae down to very low densities and then went extinct, every time.
+Also from the paper: the observed cycles were longer than predicted, and
+the rotifer minima and algal maxima too close in time, which the authors
+took as the sign of a mechanism missing from the model. The explanation
+came from the same group: the algae evolve. Clones differ in how well
+they resist grazing, and the composition of the algal population cycles
+with the rotifers (<a href="https://doi.org/10.1038/nature01767">Yoshida
+et al. 2003</a>; coevolution, later in the course).</p>
+<h2 id="additional-material.-from-cycles-to-chaos">Additional material.
+From cycles to chaos</h2>
+<p>How does chaos appear? Vary <span class="math inline">\(b_1\)</span>,
+the saturation of the predator (at fixed <span
+class="math inline">\(a_1\)</span>, a larger <span
+class="math inline">\(b_1\)</span> is a longer handling time <span
+class="math inline">\(h=b_1/a_1\)</span>, and a larger <span
+class="math inline">\(\kappa\)</span>). For each value, integrate long,
+and plot the successive maxima of the top predator:</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Bifurcation diagram</span></p>
+<p>Local maxima of the top predator on the attractor, against <span
+class="math inline">\(b_1\)</span> (other parameters as above; each run
+starts from the end of the previous one). One value: a cycle; a few
+values: a cycle with several loops; a band: chaos. Dashed: <span
+class="math inline">\(b_1=3\)</span>.</p>
+<p><img src="material/l12-hp-bifurcation.png" /></p>
+</div>
+<p>At small <span class="math inline">\(b_1\)</span> there is a single
+maximum: a limit cycle. As <span class="math inline">\(b_1\)</span>
+increases the cycle doubles its loops, and bands of chaos appear,
+interrupted by windows where the dynamics is periodic again. The route
+through period doubling, and the measure of chaos by the Lyapunov
+exponent, are the subject of the lecture on chaos (L16 of the plan),
+with maps.</p>
+<h2 id="additional-material.-averages-over-a-cycle">Additional material.
+Averages over a cycle</h2>
+<p>On a closed orbit of Lotka–Volterra with period <span
+class="math inline">\(T\)</span>, <span class="math inline">\(\ln
+v\)</span> returns to its initial value, so</p>
+<p><span class="math display">\[
+0 = \frac{1}{T}\int_0^T \frac{d\ln v}{d\tau}\,d\tau =
+\alpha\,\bigl(\langle u\rangle-1\bigr)
+\quad\Longrightarrow\quad
+\langle u\rangle = 1 ,
+\]</span></p>
+<p>and in the same way, from <span class="math inline">\(\ln u\)</span>,
+<span class="math inline">\(\langle v\rangle=1\)</span>. Whatever the
+amplitude, the time averages are the fixed point: <span
+class="math inline">\(\langle N\rangle=N^*\)</span>, <span
+class="math inline">\(\langle V\rangle=V^*\)</span>. The fixed point is
+not where the populations are, but it is what a long series of
+measurements averages to, and top-down control holds for the averages
+too.</p>
+<h2 id="exercises">Exercises</h2>
+<ol type="1">
+<li>Starting from <span class="math inline">\(dN/dt=rN-\phi NV\)</span>,
+<span class="math inline">\(dV/dt=y\phi NV-dV\)</span>, derive the
+rescaled equations with <span class="math inline">\(u=y\phi
+N/d\)</span>, <span class="math inline">\(v=\phi V/r\)</span>, <span
+class="math inline">\(\tau=rt\)</span>. What are <span
+class="math inline">\(N^*\)</span>, <span
+class="math inline">\(V^*\)</span>, and the period of small oscillations
+in the original units?</li>
+<li>Show that <span class="math inline">\(E=\alpha(u-\ln u)+(v-\ln
+v)\)</span> is conserved, that it has a single minimum, at <span
+class="math inline">\((1,1)\)</span>, and that near the minimum its
+level lines are ellipses. Why does a single minimum with closed level
+lines make every orbit closed? Why do large cycles take longer than
+small ones (where does the trajectory spend its time)?</li>
+<li>Linearize Lotka–Volterra at <span
+class="math inline">\((1,1)\)</span> and show that the predator lags the
+prey by a quarter period. Compare with the lag between algae and
+rotifers in Blasius’ data.</li>
+<li>Show that on any closed orbit <span class="math inline">\(\langle
+u\rangle=\langle v\rangle=1\)</span>. Is <span
+class="math inline">\(\langle uv\rangle=\langle u\rangle\langle
+v\rangle\)</span>?</li>
+<li>Prey with a carrying capacity. (a) Show that <span
+class="math inline">\(dE/d\tau=-\alpha\beta\,u(u-1)\)</span>, and that
+this has no fixed sign. (b) Show that <span
+class="math inline">\(L=\alpha(u-\ln u)+(v-v^*\ln v)\)</span>, <span
+class="math inline">\(v^*=1-\beta\)</span>, has <span
+class="math inline">\(dL/d\tau=-\alpha\beta(u-1)^2\)</span>. (c) Show
+with Dulac’s criterion, <span class="math inline">\(g=1/(uv)\)</span>,
+that there are no closed orbits.</li>
+<li>Who controls whom. Add a mortality <span
+class="math inline">\(\delta_N\)</span> to the prey only, then <span
+class="math inline">\(\delta_V\)</span> to the predator only, then the
+same <span class="math inline">\(\delta\)</span> to both. What happens
+to <span class="math inline">\(N^*\)</span> and <span
+class="math inline">\(V^*\)</span> in each case? A pesticide that kills
+only the pest: does the pest decrease? And one that also kills its
+predators at the same rate?</li>
+<li>Saturating predator. Derive <span
+class="math inline">\(u^*\)</span>, <span
+class="math inline">\(v^*\)</span> and the Jacobian at coexistence. Show
+that it is stable if and only if <span
+class="math inline">\(\kappa&lt;(m+1)/(m-1)\)</span>, and that this is
+the condition that the predator nullcline crosses the prey nullcline to
+the right of its hump. Compute <span
+class="math inline">\(\omega_H\)</span> at the Hopf bifurcation.</li>
+<li>Trapping region. Show that <span class="math inline">\(W=\alpha
+m\,u+v\)</span> obeys <span class="math inline">\(dW/d\tau\le\alpha
+m\kappa(1+\alpha)^2/4-\alpha W\)</span>. Draw the triangle and the
+direction of the flow on its three sides.</li>
+<li>No cycles with a potential. Suppose <span class="math inline">\(\dot
+x_i=-\partial U/\partial x_i\)</span> has a closed orbit of period <span
+class="math inline">\(T\)</span>. Compute <span
+class="math inline">\(U(x(T))-U(x(0))=\int_0^T\dot U\,dt\)</span> in two
+ways and show that the orbit must be a fixed point. Why does the same
+argument exclude chaos?</li>
+<li>Food chain. Show that without the top predator the Hastings–Powell
+model is the saturating-predator model, with <span
+class="math inline">\(\kappa=b_1\)</span> and <span
+class="math inline">\(m=a_1/(b_1d_1)\)</span>. For which <span
+class="math inline">\(b_1\)</span> do prey and predator alone
+cycle?</li>
+<li>Predictability. With <span
+class="math inline">\(\lambda=0.057\)</span> per day (Benincà et al.),
+how many days does it take for an initial error to grow tenfold? A
+hundredfold? How much longer can one predict if the initial error is
+reduced tenfold?</li>
+</ol>
+<h2 id="at-home">At home</h2>
+<ul>
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>: conservative
+systems (6.5), ruling out closed orbits (7.2), Poincaré–Bendixson (7.3),
+Hopf bifurcations (8.2), and chapter 9 for chaos in three dimensions
+(the Lorenz equations).</li>
+<li>M. L. Rosenzweig (1971), one page, for the paradox of enrichment as
+first stated.</li>
+<li>A. Hastings, T. Powell (1991), the food chain and its teacup.</li>
+<li>Optional: cycles without a limit cycle. A stable spiral kicked by
+demographic noise oscillates at its own frequency, indefinitely (<a
+href="https://doi.org/10.1103/PhysRevLett.94.218102">McKane &amp; Newman
+2005</a>). It is one reason the low-glucose phage chemostats
+fluctuate.</li>
+<li>Optional: chaos measured in a microbial food web of two bacteria and
+one ciliate predator in a chemostat (<a
+href="https://doi.org/10.1038/nature03627">Becks et al. 2005</a>).</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li>A. J. Lotka, <a
+href="https://doi.org/10.1073/pnas.6.7.410">Analytical note on certain
+rhythmic relations in organic systems</a>, <em>Proc. Natl. Acad. Sci.
+USA</em> <strong>6</strong>, 410 (1920).</li>
+<li>A. J. Lotka, <em>Elements of Physical Biology</em> (Williams &amp;
+Wilkins, 1925).</li>
+<li>V. Volterra, <a href="https://doi.org/10.1038/118558a0">Fluctuations
+in the abundance of a species considered mathematically</a>,
+<em>Nature</em> <strong>118</strong>, 558 (1926).</li>
+<li>C. S. Holling, <a href="https://doi.org/10.4039/Ent91385-7">Some
+characteristics of simple types of predation and parasitism</a>,
+<em>Can. Entomol.</em> <strong>91</strong>, 385 (1959).</li>
+<li>M. L. Rosenzweig, R. H. MacArthur, <a
+href="https://doi.org/10.1086/282272">Graphical representation and
+stability conditions of predator–prey interactions</a>, <em>Am.
+Nat.</em> <strong>97</strong>, 209 (1963).</li>
+<li>M. L. Rosenzweig, <a
+href="https://doi.org/10.1126/science.171.3969.385">Paradox of
+enrichment: destabilization of exploitation ecosystems in ecological
+time</a>, <em>Science</em> <strong>171</strong>, 385 (1971).</li>
+<li>B.-S. Goh, <a href="https://doi.org/10.1007/BF00275063">Global
+stability in two species interactions</a>, <em>J. Math. Biol.</em>
+<strong>3</strong>, 313 (1976).</li>
+<li>K.-S. Cheng, <a href="https://doi.org/10.1137/0512047">Uniqueness of
+a limit cycle for a predator–prey system</a>, <em>SIAM J. Math.
+Anal.</em> <strong>12</strong>, 541 (1981).</li>
+<li>A. Hastings, T. Powell, <a
+href="https://doi.org/10.2307/1940591">Chaos in a three-species food
+chain</a>, <em>Ecology</em> <strong>72</strong>, 896 (1991).</li>
+<li>B. J. M. Bohannan, R. E. Lenski, <a
+href="https://doi.org/10.1890/0012-9658%281997%29078%5B2303:EOREOA%5D2.0.CO;2">Effect
+of resource enrichment on a chemostat community of bacteria and
+bacteriophage</a>, <em>Ecology</em> <strong>78</strong>, 2303
+(1997).</li>
+<li>G. F. Fussmann, S. P. Ellner, K. W. Shertzer, N. G. Hairston Jr., <a
+href="https://doi.org/10.1126/science.290.5495.1358">Crossing the Hopf
+bifurcation in a live predator–prey system</a>, <em>Science</em>
+<strong>290</strong>, 1358 (2000).</li>
+<li>T. Yoshida, L. E. Jones, S. P. Ellner, G. F. Fussmann, N. G.
+Hairston Jr., <a href="https://doi.org/10.1038/nature01767">Rapid
+evolution drives ecological dynamics in a predator–prey system</a>,
+<em>Nature</em> <strong>424</strong>, 303 (2003).</li>
+<li>L. Becks, F. M. Hilker, H. Malchow, K. Jürgens, H. Arndt, <a
+href="https://doi.org/10.1038/nature03627">Experimental demonstration of
+chaos in a microbial food web</a>, <em>Nature</em> <strong>435</strong>,
+1226 (2005).</li>
+<li>A. J. McKane, T. J. Newman, <a
+href="https://doi.org/10.1103/PhysRevLett.94.218102">Predator–prey
+cycles from resonant amplification of demographic stochasticity</a>,
+<em>Phys. Rev. Lett.</em> <strong>94</strong>, 218102 (2005).</li>
+<li>E. Benincà, J. Huisman, R. Heerkloss, K. D. Jöhnk, P. Branco, E. H.
+Van Nes, M. Scheffer, S. P. Ellner, <a
+href="https://doi.org/10.1038/nature06512">Chaos in a long-term
+experiment with a plankton community</a>, <em>Nature</em>
+<strong>451</strong>, 822 (2008).</li>
+<li>E. Benincà, K. D. Jöhnk, R. Heerkloss, J. Huisman, <a
+href="https://doi.org/10.1111/j.1461-0248.2009.01391.x">Coupled
+predator–prey oscillations in a chaotic food web</a>, <em>Ecol.
+Lett.</em> <strong>12</strong>, 1367 (2009); its supplement has the
+data.</li>
+<li>O. Petchey, M. Plebani, F. Pennekamp, <a
+href="https://doi.org/10.5281/zenodo.50213">[Re] Chaos in a long-term
+experiment with a plankton community</a>, <em>ReScience</em>
+<strong>2</strong>, 1 (2016).</li>
+<li>B. Blasius, L. Rudolf, G. Weithoff, U. Gaedke, G. F. Fussmann, <a
+href="https://doi.org/10.1038/s41586-019-1857-0">Long-term cyclic
+persistence in an experimental predator–prey system</a>, <em>Nature</em>
+<strong>577</strong>, 226 (2020); data: <a
+href="https://doi.org/10.6084/m9.figshare.10045976.v1">figshare</a>.</li>
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em> (Westview, 2nd
+ed. 2015).</li>
+</ul>
+<div class="pagenav bottom">
+  <a href="index.html">&larr; Back to index</a>
+  <a class="download" href="l12.md" download>&darr; Markdown</a>
+</div>
+</main>
+<footer class="site">
+  Jacopo Grilli · ICTP, Trieste · <a href="/">jacopogrilli.github.io</a>
+</footer>
+</body>
+</html>
