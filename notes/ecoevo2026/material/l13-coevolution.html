@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coevolution of host and phage</title>
+<!--
+  Interactive figure for L13: adaptive dynamics of a bacterial receptor x and a phage tail fiber y,
+  model of Weitz, Hartman & Levin 2005 (PNAS 102:9535) in the form written in class (4/12, as on
+  board 20.4): logistic host instead of an explicit resource.
+    dN/dt = r(x) N (1 - N/N_max) - phi(x,y) N V - d N
+    dV/dt = B phi(x,y) N V - d V
+    r(x) = r0 exp(-x^2/2 xn^2),  phi(x,y) = p0 exp(-(x-y)^2/2 xv^2)
+  Equilibrium with the resident: Nbar = d/(B phi), phi Vbar = q - d with q = r(x)(1 - Nbar/N_max);
+  canonical equation (derived in the note):
+    xdot = kn Nbar [ -x/xn^2 q + (x-y)/xv^2 (q-d) ],   ydot = kv Vbar d (x-y)/xv^2 .
+  Parameters: d = 0.2/h, B = 71, p0 = 6.24e-8 ml/h (Weitz's), r0 = 0.263/h and N_max = 9.0e5/ml,
+  chosen so that p0 Vc/d = 0.25 as in Weitz's chemostat (2026-12-07; before, Weitz's resource model).
+  Sliders: xn/xv (uptake range / host range) and Lambda = (kn Nc)/(kv Vc) at the matched state.
+  Matched state uninvadable (co-ESS) iff xn/xv < sqrt(1 + d/(p0 Vc)) = 2.24 here;
+  otherwise convergence stable (branching) for Lambda below the Hopf line, Red Queen cycles above.
+  Panels: trait space with the trajectory from a draggable start; x(t) and y(t); regime diagram
+  (click to set the parameters). Embedded in the note as an iframe. Self-contained.
+  Master copy in the vault, WebsiteNotes/ecoevo2026/material/.
+-->
+<style>
+:root {
+  --bg: #fdfdfc; --fg: #1f2328; --muted: #5b6470; --accent: #1a5fb4;
+  --rule: #e3e5e8; --host: #1f2328; --phage: #c27c0e; --red: #c44e52;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --fg: #e6e7ea; --muted: #9aa1ab; --accent: #7fb2ff;
+    --rule: #2c3038; --host: #e6e7ea; --phage: #e3a64a; --red: #ef8a8d;
+  }
+}
+:root { --grid: color-mix(in srgb, var(--muted) 12%, transparent);
+        --flow: color-mix(in srgb, var(--muted) 55%, transparent);
+        --ess: color-mix(in srgb, var(--accent) 13%, transparent);
+        --bran: color-mix(in srgb, #4f7a4f 15%, transparent);
+        --rq: color-mix(in srgb, var(--phage) 20%, transparent); }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+html.embedded, html.embedded body { background: transparent; }
+body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { padding: 4px 0 8px; }
+.sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem 1.1rem; margin-bottom: .35rem; }
+@media (max-width: 560px) { .sliders { grid-template-columns: 1fr; } }
+.sl { display: flex; align-items: center; gap: .45rem; }
+.sl label { min-width: 3.2em; font-weight: 600; white-space: nowrap; }
+.sl input[type=range] { flex: 1 1 auto; min-width: 80px; accent-color: var(--accent); }
+.sl output { min-width: 2.8em; text-align: right; font-variant-numeric: tabular-nums; }
+.controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.controls .lab { color: var(--muted); font-size: .9rem; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: .88rem; background: transparent; color: var(--muted); border: 0;
+              padding: .15rem .6rem; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed=true] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--fg); font-weight: 600; }
+.readout { color: var(--muted); font-size: .9rem; min-height: 3em; margin-bottom: .4rem; font-variant-numeric: tabular-nums; }
+.readout b { color: var(--fg); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; }
+figure { margin: 0; }
+figcaption { font-size: .85rem; color: var(--muted); text-align: center; margin-top: 2px; }
+svg { display: block; width: 100%; touch-action: none; }
+.grid, svg, svg text { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+svg text { fill: var(--muted); font-size: 12px; }
+svg .axis { stroke: var(--rule); stroke-width: 1; }
+svg .gridl { stroke: var(--grid); stroke-width: 1; }
+svg .diag { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .7; }
+svg .traj { fill: none; stroke: var(--accent); stroke-width: 1.8; opacity: .9; }
+svg .tsx { fill: none; stroke: var(--host); stroke-width: 2; }
+svg .tsy { fill: none; stroke: var(--phage); stroke-width: 2; }
+svg .start { fill: var(--bg); stroke: var(--accent); stroke-width: 2; cursor: grab; }
+svg .flow { fill: var(--flow); }
+svg .flowl { stroke: var(--flow); stroke-width: 1.2; }
+svg .stable-pt { fill: var(--fg); stroke: var(--bg); stroke-width: 2; }
+svg .unstable-pt { fill: var(--bg); stroke: var(--fg); stroke-width: 2; }
+svg .rg-ess { fill: var(--ess); } svg .rg-br { fill: var(--bran); } svg .rg-rq { fill: var(--rq); }
+svg .bound { fill: none; stroke: var(--fg); stroke-width: 1.8; }
+svg .now { fill: var(--accent); stroke: var(--bg); stroke-width: 1.6; }
+svg .rlab { font-size: 11px; }
+.note { font-size: .82rem; color: var(--muted); margin-top: .4rem; }
+.cx { color: var(--host); font-weight: 600; } .cy { color: var(--phage); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sliders" id="sliders"></div>
+  <div class="controls">
+    <span class="lab">Examples:</span>
+    <span class="seg" role="group" aria-label="examples" id="presets"></span>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="grid">
+    <figure><svg id="p1" role="img" aria-label="trait space"></svg>
+      <figcaption>Trait space (drag the open circle to move the start)</figcaption></figure>
+    <figure><svg id="p2" role="img" aria-label="traits against time"></svg>
+      <figcaption>The two traits in evolutionary time</figcaption></figure>
+    <figure><svg id="p3" role="img" aria-label="regimes"></svg>
+      <figcaption>The three regimes (click to set the parameters)</figcaption></figure>
+  </div>
+  <div class="note">
+    <span class="cx">Bacteria</span> with receptor <i>x</i>, <span class="cy">phage</span> with tail fiber <i>y</i>,
+    washed out at rate <i>d</i> (Weitz, Hartman &amp; Levin 2005, with logistic bacteria as in class). The growth rate of the bacteria is largest at <i>x</i> = 0, over a range <i>ξ<sub>n</sub></i>;
+    a phage <i>y</i> adsorbs best to the host <i>x</i> = <i>y</i>, over a range <i>ξ<sub>v</sub></i>.
+    Traits move up the invasion-fitness gradient (canonical equation); <i>Λ</i> is how much faster the host trait moves than the phage trait.
+    Dot: the matched state <i>x</i> = <i>y</i> = 0, filled when it attracts.
+    Last panel: uninvadable (one matched pair) for <i>ξ<sub>n</sub></i>/<i>ξ<sub>v</sub></i> below 2.24; above it, the host can be invaded on both sides, which gives branching into several strains at small <i>Λ</i> and Red Queen cycles at large <i>Λ</i>.
+  </div>
+</div>
+<script>
+"use strict";
+if (window.parent !== window) document.documentElement.classList.add("embedded");
+const NS = "http://www.w3.org/2000/svg";
+const readout = document.getElementById("readout");
+
+// --- logistic host (class of 4/12); phage pressure as in Weitz et al. 2005, Table 1 ---
+const W = 0.2, P0 = 6.24e-8, BETA = 71.0;       // washout d, adsorption phi0, burst size B
+const NC = W / (BETA * P0), NMAX = NC / 0.05;   // N_c is 5% of N_max
+const G0 = 1.25 * W / 0.95;                     // r0, so that phi0 Vc / d = 0.25
+const XV = 1;                                   // host range, sets the trait unit
+
+const gam = (x, xn) => G0 * Math.exp(-x * x / (2 * xn * xn));
+const phi = (x, y) => P0 * Math.exp(-(x - y) * (x - y) / (2 * XV * XV));
+function eco(x, y, xn) {                        // equilibrium with the resident, at fixed traits
+  const ph = phi(x, y), N = W / (BETA * ph);
+  const g = gam(x, xn) * (1 - N / NMAX);        // q = r(x)(1 - Nbar/N_max)
+  return { N, V: (g - W) / ph, g };
+}
+const ECO0 = xn => eco(0, 0, xn);
+const PC = P0 * ECO0(4).V;                      // phi0 Vc at the matched state (xn-independent)
+const RESS = Math.sqrt(1 + W / PC);             // co-ESS threshold for xn/xv
+const lamHopf = r => { const Q = PC / (XV * XV) - (W + PC) / (r * r * XV * XV);
+                       return Q > 0 ? W / (XV * XV * Q) : Infinity; };
+
+// --------------------------------------------------------------- parameters
+const SPEC = [["r", "<i>ξ<sub>n</sub></i>/<i>ξ<sub>v</sub></i>", 1, 6, 0.02],
+              ["lam", "<i>Λ</i>", 0.2, 14, 0.05]];
+const PRESETS = {
+  ess:   { label: "one matched pair", r: 1.6, lam: 8 },
+  bran:  { label: "branching", r: 4, lam: 3 },
+  queen: { label: "Red Queen", r: 4, lam: 8 },
+  fast:  { label: "fast phage", r: 5, lam: 1 },
+};
+const PKEYS = ["r", "lam"];
+let par = { ...PRESETS.queen };
+let state = { start: [0.8, 0] };
+const TMAX = 400, DT = 0.02, XMAX = 2.8;
+
+const inputs = {}, outs = {}, slBox = document.getElementById("sliders");
+for (const [k, lab, mn, mx, st] of SPEC) {
+  const d = document.createElement("div");
+  d.className = "sl";
+  d.innerHTML = `<label for="${k}">${lab}</label><input type="range" id="${k}" min="${mn}" max="${mx}" step="${st}"><output for="${k}"></output>`;
+  slBox.appendChild(d);
+  inputs[k] = d.querySelector("input"); outs[k] = d.querySelector("output");
+  inputs[k].addEventListener("input", () => { par[k] = +inputs[k].value; syncPresets(); draw(); });
+}
+const segBox = document.getElementById("presets");
+for (const k in PRESETS) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = PRESETS[k].label; b.dataset.k = k;
+  b.addEventListener("click", () => { for (const q of PKEYS) par[q] = PRESETS[k][q]; syncInputs(); syncPresets(); draw(); });
+  segBox.appendChild(b);
+}
+function syncInputs() { for (const k of PKEYS) inputs[k].value = par[k]; }
+function syncPresets() {
+  for (const b of segBox.children) {
+    const p = PRESETS[b.dataset.k];
+    b.setAttribute("aria-pressed", PKEYS.every(k => Math.abs(p[k] - par[k]) < 1e-9));
+  }
+}
+
+// ------------------------------------------------------------------ dynamics
+function rates() {
+  const xn = par.r * XV, e = ECO0(xn);
+  return { xn, kn: par.lam / e.N, kv: 1 / e.V };
+}
+function vel(s, P) {
+  const [x, y] = s, e = eco(x, y, P.xn);
+  if (!(e.g > W) || !isFinite(e.V)) return [0, 0];
+  return [P.kn * e.N * (-x / (P.xn * P.xn) * e.g + (x - y) / (XV * XV) * (e.g - W)),
+          P.kv * e.V * W * (x - y) / (XV * XV)];
+}
+function traj(s0, P, tmax = TMAX, dt = DT) {
+  let s = s0.slice(); const out = [[0, s[0], s[1]]];
+  for (let i = 1; i * dt <= tmax; i++) {
+    const a = vel(s, P), b = vel([s[0] + dt / 2 * a[0], s[1] + dt / 2 * a[1]], P),
+          c = vel([s[0] + dt / 2 * b[0], s[1] + dt / 2 * b[1]], P),
+          d = vel([s[0] + dt * c[0], s[1] + dt * c[1]], P);
+    s = [s[0] + dt / 6 * (a[0] + 2 * b[0] + 2 * c[0] + d[0]),
+         s[1] + dt / 6 * (a[1] + 2 * b[1] + 2 * c[1] + d[1])];
+    if (!isFinite(s[0]) || !isFinite(s[1]) || Math.abs(s[0]) > 40) break;
+    out.push([i * dt, s[0], s[1]]);
+  }
+  return out;
+}
+
+// -------------------------------------------------------------------- canvas
+function frame(id, w, h, pad) {
+  const svg = document.getElementById(id);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = "";
+  return { svg, w, h, pad };
+}
+function el(p, tag, at, txt) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in at) n.setAttribute(k, at[k]);
+  if (txt != null) n.textContent = txt;
+  p.appendChild(n); return n;
+}
+function axes(F, xr, yr, xlab, ylab, logy) {
+  const { svg, w, h, pad } = F;
+  const X = v => pad.l + (v - xr[0]) / (xr[1] - xr[0]) * (w - pad.l - pad.r);
+  const ty = logy ? Math.log10 : (v => v);
+  const Y = v => h - pad.b - (ty(v) - ty(yr[0])) / (ty(yr[1]) - ty(yr[0])) * (h - pad.t - pad.b);
+  el(svg, "line", { class: "axis", x1: pad.l, y1: h - pad.b, x2: w - pad.r, y2: h - pad.b });
+  el(svg, "line", { class: "axis", x1: pad.l, y1: pad.t, x2: pad.l, y2: h - pad.b });
+  el(svg, "text", { x: (pad.l + w - pad.r) / 2, y: h - 3, "text-anchor": "middle" }).innerHTML = xlab;
+  el(svg, "text", { x: 3, y: 11 }).innerHTML = ylab;
+  return { X, Y };
+}
+function path(svg, pts, cls) {
+  if (pts.length < 2) return;
+  el(svg, "path", { class: cls, d: "M" + pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("L") });
+}
+function ticks(F, A, xs, ys, fmt = v => `${v}`) {
+  const { svg, h, pad, w } = F;
+  for (const v of xs) {
+    el(svg, "line", { class: "gridl", x1: A.X(v), y1: pad.t, x2: A.X(v), y2: h - pad.b });
+    el(svg, "text", { x: A.X(v), y: h - pad.b + 13, "text-anchor": "middle" }, fmt(v));
+  }
+  for (const v of ys) {
+    el(svg, "line", { class: "gridl", x1: pad.l, y1: A.Y(v), x2: w - pad.r, y2: A.Y(v) });
+    el(svg, "text", { x: pad.l - 4, y: A.Y(v) + 4, "text-anchor": "end" }, fmt(v));
+  }
+}
+
+// ---------------------------------------------------------------------- draw
+function draw() {
+  const P = rates(), tr = traj(state.start, P);
+  const isESS = par.r < RESS;
+  const Q = PC / (XV * XV) - (W + PC) / (P.xn * P.xn);
+  const cyc = !isESS && par.lam * Q > W / (XV * XV);
+  showValues(isESS, cyc, tr);
+  panelTrait(P, tr, cyc);
+  panelTime(tr);
+  panelRegimes();
+}
+
+function panelTrait(P, tr, cyc) {
+  const F = frame("p1", 300, 290, { l: 34, r: 8, t: 8, b: 26 });
+  const A = axes(F, [-XMAX, XMAX], [-XMAX, XMAX], "receptor <tspan font-style='italic'>x</tspan>",
+                 "<tspan font-style='italic'>y</tspan>");
+  ticks(F, A, [-2, 0, 2], [-2, 0, 2]);
+  path(F.svg, [[A.X(-XMAX), A.Y(-XMAX)], [A.X(XMAX), A.Y(XMAX)]], "diag");
+  for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {   // flow arrows
+    const x = -2.4 + i * 0.8, y = -2.4 + j * 0.8, v = vel([x, y], P);
+    const n = Math.hypot(v[0], v[1]); if (!(n > 0)) continue;
+    const ux = v[0] / n, uy = v[1] / n, L = 9;
+    el(F.svg, "line", { class: "flowl", x1: A.X(x) - ux * L / 2, y1: A.Y(y) + uy * L / 2,
+                        x2: A.X(x) + ux * L / 2, y2: A.Y(y) - uy * L / 2 });
+    el(F.svg, "circle", { class: "flow", cx: A.X(x) + ux * L / 2, cy: A.Y(y) - uy * L / 2, r: 1.8 });
+  }
+  path(F.svg, tr.map(p => [A.X(p[1]), A.Y(p[2])]), "traj");
+  el(F.svg, "circle", { class: cyc ? "unstable-pt" : "stable-pt", cx: A.X(0), cy: A.Y(0), r: 5 });
+  const st = el(F.svg, "circle", { class: "start", cx: A.X(state.start[0]), cy: A.Y(state.start[1]), r: 5.5 });
+  drag(F, A, st);
+}
+
+function drag(F, A, node) {
+  const inv = (ev) => {
+    const r = F.svg.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width * F.w, py = (ev.clientY - r.top) / r.height * F.h;
+    const x = -XMAX + (px - F.pad.l) / (F.w - F.pad.l - F.pad.r) * 2 * XMAX;
+    const y = -XMAX + (F.h - F.pad.b - py) / (F.h - F.pad.t - F.pad.b) * 2 * XMAX;
+    return [Math.max(-XMAX, Math.min(XMAX, x)), Math.max(-XMAX, Math.min(XMAX, y))];
+  };
+  const move = ev => { state.start = inv(ev); draw(); ev.preventDefault(); };
+  const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+  node.addEventListener("pointerdown", ev => {
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); ev.preventDefault();
+  });
+  F.svg.addEventListener("pointerdown", ev => { if (ev.target === F.svg) { state.start = inv(ev); draw(); } });
+}
+
+function panelTime(tr) {
+  const F = frame("p2", 300, 290, { l: 34, r: 8, t: 8, b: 26 });
+  const A = axes(F, [0, TMAX], [-XMAX, XMAX], "evolutionary time", "trait");
+  ticks(F, A, [0, 200, 400], [-2, 0, 2]);
+  path(F.svg, tr.map(p => [A.X(p[0]), A.Y(p[1])]), "tsx");
+  path(F.svg, tr.map(p => [A.X(p[0]), A.Y(p[2])]), "tsy");
+}
+
+function panelRegimes() {
+  const F = frame("p3", 300, 290, { l: 34, r: 8, t: 8, b: 26 });
+  const RM = 6, LM = 14;
+  const A = axes(F, [1, RM], [0, LM], "<tspan font-style='italic'>ξ</tspan><tspan font-size='9'>n</tspan>/<tspan font-style='italic'>ξ</tspan><tspan font-size='9'>v</tspan>",
+                 "<tspan font-style='italic'>Λ</tspan>");
+  ticks(F, A, [2, 4, 6], [0, 5, 10]);
+  const yTop = A.Y(LM), yBot = A.Y(0);
+  el(F.svg, "rect", { class: "rg-ess", x: A.X(1), y: yTop, width: A.X(RESS) - A.X(1), height: yBot - yTop });
+  const up = [], lo = [];
+  for (let i = 0; i <= 160; i++) {
+    const r = RESS + (RM - RESS) * i / 160, L = Math.min(lamHopf(r), LM);
+    up.push([A.X(r), A.Y(L)]); lo.push([A.X(r), A.Y(L)]);
+  }
+  el(F.svg, "path", { class: "rg-rq", d: "M" + up.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("L")
+      + `L${A.X(RM)},${yTop}L${A.X(RESS)},${yTop}Z` });
+  el(F.svg, "path", { class: "rg-br", d: "M" + lo.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("L")
+      + `L${A.X(RM)},${yBot}L${A.X(RESS)},${yBot}Z` });
+  path(F.svg, up, "bound");
+  el(F.svg, "line", { class: "bound", x1: A.X(RESS), y1: yTop, x2: A.X(RESS), y2: yBot });
+  el(F.svg, "text", { class: "rlab", x: A.X(1.05), y: A.Y(LM) + 14 }, "one pair");
+  el(F.svg, "text", { class: "rlab", x: A.X(3.2), y: A.Y(LM) + 14 }, "Red Queen");
+  el(F.svg, "text", { class: "rlab", x: A.X(3.2), y: A.Y(0.9) }, "branching");
+  el(F.svg, "circle", { class: "now", cx: A.X(Math.min(par.r, RM)), cy: A.Y(Math.min(par.lam, LM)), r: 5 });
+  F.svg.addEventListener("pointerdown", ev => {
+    const r = F.svg.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width * F.w, py = (ev.clientY - r.top) / r.height * F.h;
+    const rv = 1 + (px - F.pad.l) / (F.w - F.pad.l - F.pad.r) * (RM - 1);
+    const lv = (F.h - F.pad.b - py) / (F.h - F.pad.t - F.pad.b) * LM;
+    par.r = Math.max(1, Math.min(RM, rv)); par.lam = Math.max(0.2, Math.min(LM, lv));
+    syncInputs(); syncPresets(); draw();
+  });
+}
+
+function showValues(isESS, cyc, tr) {
+  outs.r.textContent = par.r.toFixed(2); outs.lam.textContent = par.lam.toFixed(1);
+  const last = tr[tr.length - 1];
+  const what = isESS ? "<b>one matched pair</b>: the state <i>x</i> = <i>y</i> = 0 cannot be invaded, and attracts."
+    : cyc ? "<b>Red Queen</b>: the matched state is convergence unstable, and the two traits cycle, the phage behind the host."
+    : "<b>branching</b>: the matched state attracts but can be invaded on both sides, so the host splits into several strains (not shown: this figure follows one strain of each).";
+  readout.innerHTML = `ξ<sub>n</sub>/ξ<sub>v</sub> = ${par.r.toFixed(2)} (uninvadable below ${RESS.toFixed(2)}),`
+    + ` Λ = ${par.lam.toFixed(1)} (Hopf at ${isFinite(lamHopf(par.r)) ? lamHopf(par.r).toFixed(1) : "∞"}). ${what}`
+    + `<br>At <i>t</i> = ${TMAX}: <i>x</i> = ${last[1].toFixed(2)}, <i>y</i> = ${last[2].toFixed(2)}.`;
+}
+
+syncInputs(); syncPresets(); draw();
+</script>
+</body>
+</html>

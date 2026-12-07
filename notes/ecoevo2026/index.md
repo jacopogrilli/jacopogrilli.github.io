@@ -2,6 +2,8 @@
 
 Lecture notes for *Ecology and Evolution*, Physics of Complex Systems master and ICTP QLS diploma, 2026.
 
+![](material/pxl_20261204_100409283.mp.jpg)
+
 What we covered, class by class: [Class diary](diary.html)
 
 Intro  [L0](l0.html)
@@ -18,6 +20,7 @@ Lecture 9. Neutral evolution: drift and mutation [L9](l9.html)
 Lecture 10. Selection, drift and adaptation [L10](l10.html)
 Lecture 11. Competition for resources [L11](l11.html)
 Lecture 12. Predation: bacteria and phages [L12](l12.html)
+Lecture 13. Virus and host: tradeoffs and coevolution [L13](l13.html)
 
 Appendix S1. Linear systems [S1](s1.html)
 Appendix S2. The diffusion approximation [S2](s2.html)

@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Jacopo Grilli">
+<meta name="generator" content="publish_notes.py">
+<title>Lecture 13. Virus and host: tradeoffs and coevolution · Ecology
+&amp; Evolution 2026</title>
+<style>
+:root {
+  --bg: #fdfdfc; --fg: #1f2328; --muted: #5b6470; --accent: #1a5fb4;
+  --rule: #e3e5e8; --code: #f1f2f4; --note: #2563eb; --warning: #c2410c; --tip: #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --fg: #e6e7ea; --muted: #9aa1ab; --accent: #7fb2ff;
+    --rule: #2c3038; --code: #22252b; --note: #7fb2ff; --warning: #f0a36b; --tip: #6cc98b;
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+header.site, main, footer.site { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+header.site {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-top: 1rem; font-size: .9rem;
+}
+header.site a { color: var(--muted); text-decoration: none; }
+header.site a:hover { color: var(--accent); }
+header.site nav { display: flex; gap: 1rem; align-items: center; }
+.resources { margin: 1.2rem 0; line-height: 2; }
+.resources a { text-decoration: none; }
+.resources a:hover { text-decoration: underline; }
+.resources a[href*=".pdf"]::before, .resources a[href*=".key"]::before,
+.resources a[href*=".pptx"]::before, .resources a[href*=".zip"]::before {
+  content: ""; display: inline-block; width: .72em; height: .96em;
+  margin-right: .3em; vertical-align: -.1em;
+  background: center/contain no-repeat var(--icon);
+}
+.resources a[href*=".pdf"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%23c0392b'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.resources a[href*=".key"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%231d6ff2'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.resources a[href*=".pptx"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%23d24726'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.resources a[href*=".zip"] { --icon: url("data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%2016'><path%20fill='%236b7280'%20d='M2%200h6l4%204v10a2%202%200%200%201-2%202H2a2%202%200%200%201-2-2V2a2%202%200%200%201%202-2z'/><path%20fill='%23ffffff'%20fill-opacity='.5'%20d='M8%200l4%204H9a1%201%200%200%201-1-1V0z'/></svg>"); }
+.pagenav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin: 1.2rem 0; font-size: .9rem; }
+.pagenav.bottom { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.pagenav a { color: var(--muted); text-decoration: none; }
+.pagenav a:hover { color: var(--accent); }
+a.download {
+  border: 1px solid var(--rule); border-radius: 6px; padding: .15rem .6rem;
+  white-space: nowrap;
+}
+a.download:hover { border-color: var(--accent); }
+main { padding-bottom: 3rem; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 1.2rem 0 1rem; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 2.4rem 0 .8rem; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 .6rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+blockquote { margin: 1.2rem 0; padding: .1rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+code { background: var(--code); padding: .1em .3em; border-radius: 4px; font-size: .9em; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; display: block; overflow-x: auto; margin: 1.2rem 0; font-size: .95rem; }
+th, td { border-bottom: 1px solid var(--rule); padding: .4rem .75rem; text-align: left; vertical-align: top; }
+th { border-bottom-width: 2px; }
+li { margin: .25rem 0; }
+.math.display, mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.callout {
+  --c: var(--note);
+  border-left: 4px solid var(--c); border-radius: 6px; padding: .5rem 1rem; margin: 1.4rem 0;
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+.callout-warning, .callout-caution, .callout-danger { --c: var(--warning); }
+.callout-tip, .callout-success, .callout-example { --c: var(--tip); }
+.callout-figure { --c: var(--muted); }  /* grey box, e.g. around an interactive figure */
+.callout-title, details.callout > summary { font-weight: 650; }
+details.callout > summary { cursor: pointer; }
+footer.site { border-top: 1px solid var(--rule); padding-top: 1rem; padding-bottom: 2rem; font-size: .85rem; color: var(--muted); }
+footer.site a { color: var(--muted); }
+</style>
+<script>window.MathJax = { output: { displayOverflow: 'linebreak' } };</script>
+<script defer=""
+src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+type="text/javascript"></script>
+</head>
+<body>
+<header class="site">
+  <a href="index.html">Ecology &amp; Evolution 2026</a>
+  <a href="/">Jacopo Grilli</a>
+</header>
+<main>
+<div class="pagenav top">
+  <span><a href="index.html">&larr; Back to index</a></span>
+  <a class="download" href="l13.md" download>&darr; Markdown</a>
+</div>
+<h1 id="lecture-13.-virus-and-host-tradeoffs-and-coevolution">Lecture
+13. Virus and host: tradeoffs and coevolution</h1>
+<hr />
+<p>In <a href="l12.html">L12</a> the phage was a predator with fixed
+parameters: an adsorption rate <span
+class="math inline">\(\phi\)</span>, a burst size <span
+class="math inline">\(B\)</span>, a death rate <span
+class="math inline">\(d\)</span>. But those are traits. They are encoded
+in the phage’s genome, mutations change them, and selection acts on
+them. The same holds for the bacteria: the receptor the phage uses to
+get in is a transporter the cell needs.</p>
+<p>Two questions, and they are the same question asked twice.</p>
+<ul>
+<li><strong>What does evolution push a trait towards</strong>, when the
+environment that decides which trait is best is itself made by the
+residents?</li>
+<li><strong>What happens when both sides move?</strong></li>
+</ul>
+<h2 id="two-traits-of-a-phage">Two traits of a phage</h2>
+<p>A phage attaches to a cell through something the cell uses to
+communicate with the outside, often a channel or a transporter that
+imports nutrients (<a href="l12.html#phages-and-bacteria">L12</a>). It
+injects its DNA, and the cell’s own RNA polymerase and ribosomes make
+the proteins of new phages, until the cell is a bag of phages. Proteins
+made from the phage’s DNA accumulate in the membrane and, at some point,
+make the cell burst: <em>lysis</em>, and the new phages are released.
+This is the <em>lytic cycle</em>. Many phages can do something else:
+integrate their DNA into the host’s chromosome, be copied with it at
+every division, and switch to the lytic cycle under stress
+(<em>lysogeny</em>: a bomb passed down the generations). We do not
+consider it here.</p>
+<p>Once a phage is inside, two numbers matter.</p>
+<ul>
+<li><strong>How many phages come out</strong>, the <em>burst size</em>
+<span class="math inline">\(B\)</span>. More is better: each new phage
+is one more chance to find a cell.</li>
+<li><strong>How long it takes</strong>, the <em>lysis time</em> <span
+class="math inline">\(T\)</span>. Shorter is better.</li>
+</ul>
+<p>You cannot have both. Building phages takes time: however efficiently
+the phage takes over the ribosomes, the proteins have to be made and the
+particles assembled.</p>
+<p>For <span class="math inline">\(\lambda\)</span>-phages the timer is
+the <em>holin</em>, the product of the gene <span
+class="math inline">\(S\)</span>: a small membrane protein that
+accumulates harmlessly in the membrane and then, at an allele-specific
+time, suddenly punches a hole in it. The endolysin, which has been
+waiting in the cytoplasm, then reaches the cell wall and the cell bursts
+within seconds. Change the <span class="math inline">\(S\)</span> allele
+and you change the clock, and nothing else. One locus, and its effect
+reaches two traits at once, the lysis time and the burst size.</p>
+<p><a href="https://doi.org/10.1534/genetics.105.045922">Wang 2006</a>
+built 11 <span class="math inline">\(\lambda\)</span> strains differing
+only in <span class="math inline">\(S\)</span>, and measured for each
+one the lysis time <span class="math inline">\(T\)</span>, the burst
+size <span class="math inline">\(B\)</span>, and a fitness <span
+class="math inline">\(w=\ln(P_5/P_0)/5\,\text{h}\)</span> from a 5-hour
+growth on <em>E. coli</em>. The lysis times run from 28 to 63
+minutes.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Wait longer, get more</span></p>
+<p>Burst size against lysis time for the 11 isogenic <span
+class="math inline">\(\lambda\)</span> strains. Error bars: one standard
+error on each axis. Line: least squares, fitted here. Data: Wang 2006,
+Table 2.</p>
+<p><img src="material/l13-wang-burst.png" /></p>
+</div>
+<p>The burst size is linear in the lysis time: fitting the 11 strains
+gives</p>
+<p><span class="math display">\[
+B(T) = \nu\,(T-T_E) ,
+\qquad
+\nu = 7.7 \ \text{phages/min} ,
+\qquad
+T_E = 29 \ \text{min} .
+\]</span></p>
+<p><span class="math inline">\(\nu\)</span> is the rate at which the
+cell assembles phages, and <span class="math inline">\(T_E\)</span> is
+the <em>eclipse period</em>: below it not a single phage is finished,
+while the DNA is being transcribed and the cell’s resources are being
+taken over. Every extra minute of waiting is worth about 8 more phages,
+and the cell is far from exhausted at 50 minutes: mutants whose lysis
+machinery is broken keep accumulating phages for hours, up to ten times
+as many (<a href="https://doi.org/10.1007/bf01237884">Wang, Dykhuizen
+&amp; Slobodkin 1996</a>, reviewed in Wang 2006). And yet:</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">But not too long</span></p>
+<p>Fitness against lysis time, same strains: the growth rate of the free
+phages over a 5-hour culture, <span
+class="math inline">\(w=\ln(P_5/P_0)/5\)</span> h. Error bars: one
+standard error on each axis. Data: Wang 2006, Table 2.</p>
+<p><img src="material/l13-wang-fitness.png" /></p>
+</div>
+<p>Take a strain that lyses at 40 minutes. Will evolution make it lyse
+earlier, or later? Lysing at the eclipse period is surely bad: no phage
+is ready, and the phage dies with its host. But why 40 minutes rather
+than 50? If we do not know, we calculate.</p>
+<h2 id="a-model-with-a-clock">A model with a clock</h2>
+<p>Three variables: uninfected bacteria <span
+class="math inline">\(N\)</span>, infected bacteria <span
+class="math inline">\(I\)</span>, and free phages <span
+class="math inline">\(V\)</span>. In a chemostat (<a
+href="l11.html#chemostat">L11</a>), where everything is washed out at
+rate <span class="math inline">\(d\)</span>,</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = rN\left(1-\frac{N}{N_{\max}}\right) - \phi NV - dN ,
+\]</span></p>
+<p><span class="math display">\[
+\frac{dI}{dt} = \phi NV - dI -
+\underbrace{e^{-dT}\,\phi\,N(t-T)V(t-T)}_{\text{lysing now}} ,
+\]</span></p>
+<p><span class="math display">\[
+\frac{dV}{dt} = B(T)\,e^{-dT}\,\phi\,N(t-T)\,V(t-T) - dV - \phi NV .
+\]</span></p>
+<p>Term by term. Without phages the bacteria grow logistically and are
+washed out. An encounter of a phage with an uninfected cell, at rate
+<span class="math inline">\(\phi NV\)</span> as in <a
+href="l12.html#a-model-for-predator-and-prey">L12</a>, turns it into an
+infected cell. Infected cells are washed out too, and they lyse a time
+<span class="math inline">\(T\)</span> after their infection: the cells
+lysing now are those infected at <span
+class="math inline">\(t-T\)</span>, <span class="math inline">\(\phi
+N(t-T)V(t-T)\)</span> of them, of which a fraction <span
+class="math inline">\(e^{-dT}\)</span> is still in the vessel. That
+fraction is the probability of not being washed out in <span
+class="math inline">\(T\)</span> steps of length <span
+class="math inline">\(\Delta t\)</span>, each survived with probability
+<span class="math inline">\(1-d\,\Delta t\)</span>:</p>
+<p><span class="math display">\[
+\left(1-d\,\Delta t\right)^{T/\Delta t} \;\xrightarrow{\ \Delta t\to0\
+}\; e^{-dT} .
+\]</span></p>
+<p>Each lysis releases <span class="math inline">\(B(T)\)</span> phages.
+Free phages are washed out, and a phage that infects a cell is used up:
+every infection removes one free phage and one uninfected cell, and
+makes one infected cell, which is the last term of <span
+class="math inline">\(dV/dt\)</span>.</p>
+<p>Three assumptions are built in: the latent period is the same for
+every cell (it is a clock); infections are proportional to <span
+class="math inline">\(NV\)</span>, with no saturation; and an infected
+cell is not infected again (phages often prevent it, and in a dilute
+culture it is rare anyway). Letting <span
+class="math inline">\(T\to0\)</span> at fixed <span
+class="math inline">\(B\)</span> gives back the predator of L12, with
+the yield <span class="math inline">\(y=B-1\)</span>. This is the <span
+class="math inline">\(N\)</span>–<span
+class="math inline">\(I\)</span>–<span class="math inline">\(V\)</span>
+model of board 20.1 with a clock in place of an exponential lysis
+rate.</p>
+<p>Because the delayed term is written out, the equations for <span
+class="math inline">\(N\)</span> and <span
+class="math inline">\(V\)</span> do not contain <span
+class="math inline">\(I\)</span>: they are a closed system, and <span
+class="math inline">\(I\)</span> only keeps the books.</p>
+<h3 id="can-a-single-phage-invade">Can a single phage invade?</h3>
+<p>First the ecological question: can a phage invade bacteria that have
+none? Without phages, the bacteria settle where growth balances washout,
+<span class="math inline">\(dN/dt=0\)</span>:</p>
+<p><span class="math display">\[
+N^* = N_{\max}\left(1-\frac{d}{r}\right) .
+\]</span></p>
+<p>Now add a few phages. They are rare, so their infections do not
+change the bacteria: <span class="math inline">\(N\)</span> stays at
+<span class="math inline">\(N^*\)</span>, also at the earlier time <span
+class="math inline">\(t-T\)</span>. The equation for <span
+class="math inline">\(V\)</span> becomes linear:</p>
+<p><span class="math display">\[
+\frac{dV}{dt} = \phi N^*\,B(T)\,e^{-dT}\,V(t-T) - (\phi N^*+d)\,V(t) .
+\]</span></p>
+<p>A linear equation with constant coefficients has exponential
+solutions, delay or not. Try <span
+class="math inline">\(V(t)=e^{gt}\)</span>, so that <span
+class="math inline">\(V(t-T)=e^{-gT}V(t)\)</span>. The <span
+class="math inline">\(V(t)\)</span> cancels, and</p>
+<p><span class="math display">\[
+\boxed{\ g = (\phi N^*+d)\left[R_0\,e^{-gT}-1\right] ,
+\qquad
+R_0 = \frac{\phi N^*}{\phi N^*+d}\;e^{-dT}\;B(T)\ }
+\]</span></p>
+<p><span class="math inline">\(g\)</span> is on both sides, but this is
+enough to decide its sign. The left side increases with <span
+class="math inline">\(g\)</span> and the right side decreases, so there
+is exactly one real solution (it can be written with the Lambert <span
+class="math inline">\(W\)</span> function, and it is also the root with
+the largest real part, so it sets the long-run growth). The boundary
+case <span class="math inline">\(g=0\)</span> is <span
+class="math inline">\(R_0=1\)</span>, and</p>
+<p><span class="math display">\[
+g &gt; 0
+\iff
+R_0 &gt; 1 .
+\]</span></p>
+<h3 id="the-basic-reproduction-number">The basic reproduction
+number</h3>
+<p><span class="math inline">\(R_0\)</span> has a simple meaning: it is
+the average number of phages produced by one phage. Three things must
+happen.</p>
+<ul>
+<li>It must find a host before it is lost: it adsorbs at rate <span
+class="math inline">\(\phi N^*\)</span> and is washed out at rate <span
+class="math inline">\(d\)</span>, so it infects with probability <span
+class="math inline">\(\phi N^*/(\phi N^*+d)\)</span>.</li>
+<li>The infected cell must survive the latent period: probability <span
+class="math inline">\(e^{-dT}\)</span>.</li>
+<li>Then it releases <span class="math inline">\(B(T)\)</span>
+phages.</li>
+</ul>
+<p>The phages invade if each produces more than one on average. In
+epidemiology the same quantity is the <em>basic reproduction
+number</em>. <span class="math inline">\(R_0\)</span> counts offspring
+and does not contain <span class="math inline">\(g\)</span>; the time it
+takes them to appear enters only through <span
+class="math inline">\(e^{-gT}\)</span>, and decides how fast the phages
+grow, not whether. As in <a
+href="l2.html#extinction-probability">L2</a>, <span
+class="math inline">\(R_0&gt;1\)</span> is the condition for the mean to
+grow; a single phage can still be lost (exercise 12).</p>
+<p>In the trait <span class="math inline">\(T\)</span> the two factors
+<span class="math inline">\(e^{-dT}\)</span> and <span
+class="math inline">\(B(T)\)</span> pull in opposite directions: that is
+the tradeoff, written out.</p>
+<p>Neglecting the latent period (<span
+class="math inline">\(T\to0\)</span> at fixed <span
+class="math inline">\(B\)</span>),</p>
+<p><span class="math display">\[
+R_0 = B\,\frac{\phi N^*}{\phi N^*+d} &gt; 1
+\iff
+(B-1)\,\phi N^* &gt; d ,
+\]</span></p>
+<p>the invasion condition of the predator in <a
+href="l12.html#three-fixed-points">L12</a>, with the yield <span
+class="math inline">\(y=B-1\)</span>.</p>
+<p>Numbers for T4 in Bohannan &amp; Lenski’s chemostats (from their
+Appendix): adsorption <span
+class="math inline">\(\phi=3\times10^{-7}\)</span> ml/h, burst size
+<span class="math inline">\(B=80\)</span>, washout <span
+class="math inline">\(d=0.2\)</span>/h, latent period <span
+class="math inline">\(T=0.6\)</span> h. A phage among <span
+class="math inline">\(10^5\)</span> cells per ml meets one every 33
+hours, and is washed out after 5 on average: most phages are lost. A
+fraction <span class="math inline">\(e^{-0.12}=0.89\)</span> of the
+infected cells bursts before being washed out, and <span
+class="math inline">\(R_0&gt;1\)</span> requires at least <span
+class="math inline">\(d/\bigl(\phi(Be^{-dT}-1)\bigr)\approx9.5\times10^3\)</span>
+cells per ml (<span class="math inline">\(8\times10^3\)</span> without
+the latent period). At 0.5 mg/L of glucose the bacteria alone reach
+about <span class="math inline">\(2.4\times10^5\)</span> per ml, so
+<span class="math inline">\(R_0\approx19\)</span> (21 without the latent
+period).</p>
+<h3 id="a-mutant-against-the-resident">A mutant against the
+resident</h3>
+<p>Now the evolutionary question. A resident phage, with lysis time
+<span class="math inline">\(T\)</span>, has invaded and settled with the
+bacteria. A mutant appears that differs from it in one thing only, its
+lysis time <span class="math inline">\(T&#39;\neq T\)</span>. Does it
+spread?</p>
+<p><strong>The resident at equilibrium.</strong> At a fixed point
+nothing changes in time, so the delayed densities equal the present
+ones. Setting <span class="math inline">\(dV/dt=0\)</span> and dividing
+by <span class="math inline">\(V\)</span>,</p>
+<p><span class="math display">\[
+B(T)\,e^{-dT}\,\phi \bar N - d - \phi \bar N = 0
+\qquad\Longrightarrow\qquad
+\frac{\phi \bar N}{\phi \bar N+d}\,B(T)\,e^{-dT} = 1 .
+\]</span></p>
+<p>This is the same expression as the invasion condition, and not the
+same thing. There, the bacteria were at <span
+class="math inline">\(N^*\)</span>, set by their own growth and the
+washout, and <span class="math inline">\(R_0\)</span> was a number to
+compare with 1. Here, every phage replaces itself exactly, by definition
+of equilibrium, and the equation determines the bacteria, <span
+class="math inline">\(\bar N\)</span>, held down by the phage — top-down
+control, as in <a href="l12.html#who-controls-whom">L12</a>:</p>
+<p><span class="math display">\[
+\bar N(T) = \frac{d}{\phi\,\bigl(B(T)e^{-dT}-1\bigr)} .
+\]</span></p>
+<p>Two densities, then: <span class="math inline">\(N^*\)</span>, the
+bacteria without phages, and <span class="math inline">\(\bar
+N\)</span>, the bacteria with the resident phage. We assume the
+resident’s equilibrium is stable; a resident that cycles makes the
+mutant’s environment change in time, and the calculation becomes an
+average over the cycle.</p>
+<p><strong>The rare mutant.</strong> Its free phages <span
+class="math inline">\(V&#39;\)</span> obey the same equation, with <span
+class="math inline">\(T&#39;\)</span> in place of <span
+class="math inline">\(T\)</span>:</p>
+<p><span class="math display">\[
+\frac{dV&#39;}{dt} =
+B(T&#39;)\,e^{-dT&#39;}\,\phi\,N(t-T&#39;)\,V&#39;(t-T&#39;) - dV&#39; -
+\phi NV&#39; .
+\]</span></p>
+<p>While it is rare it does not change the bacteria, which stay at <span
+class="math inline">\(\bar N\)</span>. Mathematically this is the
+equation of the single phage, with <span class="math inline">\(\bar
+N\)</span> in place of <span class="math inline">\(N^*\)</span>. A rare
+invader does not care what sets the number of bacteria — nutrients,
+washout, another phage: it only sees how many there are. So its growth
+rate <span class="math inline">\(g&#39;\)</span> is positive if and only
+if</p>
+<p><span class="math display">\[
+R_0(T&#39;;\bar N) = \frac{\phi \bar N}{\phi \bar
+N+d}\,B(T&#39;)\,e^{-dT&#39;} &gt; 1 .
+\]</span></p>
+<p><span class="math inline">\(g&#39;\)</span> is the growth rate of the
+mutant when rare, in the environment set by the resident: its
+<em>invasion fitness</em>, <span
+class="math inline">\(S_{T&#39;}(T)=g&#39;\)</span>.</p>
+<p><strong>Use the resident.</strong> From its equilibrium, <span
+class="math inline">\(\phi\bar N/(\phi\bar
+N+d)=1/\bigl(B(T)e^{-dT}\bigr)\)</span>. Substituting,</p>
+<p><span class="math display">\[
+S_{T&#39;}(T) &gt; 0
+\iff
+\boxed{\ B(T&#39;)\,e^{-dT&#39;} &gt; B(T)\,e^{-dT}\ }
+\]</span></p>
+<p>A check: for <span class="math inline">\(T&#39;=T\)</span> the growth
+rate is <span class="math inline">\(g&#39;=0\)</span>. A mutant
+identical to the resident neither grows nor shrinks, as it must.</p>
+<h3 id="the-best-lysis-time">The best lysis time</h3>
+<p><strong>The host density has cancelled.</strong> Whether a mutant
+wins does not depend on how many bacteria there are: the first factor of
+<span class="math inline">\(R_0\)</span> is the same for both phages,
+because they meet the same bacteria. What is left is a function of the
+trait alone,</p>
+<p><span class="math display">\[
+f(T) = B(T)\,e^{-dT} ,
+\]</span></p>
+<p>and every invasion is a comparison of <span
+class="math inline">\(f\)</span>: the phage with the larger <span
+class="math inline">\(f\)</span> invades. Over evolutionary time <span
+class="math inline">\(f\)</span> increases, until it reaches its
+maximum:</p>
+<p><span class="math display">\[
+\frac{B&#39;(T)}{B(T)} = d
+\qquad\Longrightarrow\qquad
+\frac{1}{T-T_E} = d
+\qquad\Longrightarrow\qquad
+\boxed{\ T^* = T_E + \frac1d\ }
+\]</span></p>
+<p>(the prime is the derivative in <span
+class="math inline">\(T\)</span>, and <span
+class="math inline">\(d\)</span> on the right is the loss rate, not a
+differential). Since <span class="math inline">\(T^*\)</span> is a
+maximum of <span class="math inline">\(f\)</span>, no other lysis time
+can invade it: it is an <em>evolutionarily stable strategy</em>
+(ESS).</p>
+<p>Three comments.</p>
+<ul>
+<li><strong>A compromise.</strong> Wait one eclipse period, plus one
+lifetime: a larger burst against the risk of dying with the progeny
+inside. If nothing were ever washed out, <span
+class="math inline">\(d\to0\)</span>, the phage should wait forever; the
+faster the losses, the earlier it should lyse.</li>
+<li><strong>The environment decides.</strong> What sets the optimum is
+something about the organism (<span class="math inline">\(T_E\)</span>)
+and something about the environment (<span
+class="math inline">\(d\)</span>). The same phage, evolved in two
+chemostats at two dilution rates, should reach two different lysis
+times. Fitness is not written in the genome alone.</li>
+<li><strong>This simplicity is special.</strong> A single quantity
+decides every contest: if one phage invades another, the other cannot
+invade back. This happens because the mutant’s growth depends on the
+bacteria, and the bacteria depend on the resident, through the same
+quantity, <span class="math inline">\(f\)</span>. It need not be so. A
+mutant whose free phages also decayed at a different rate <span
+class="math inline">\(d&#39;\)</span> would break it (exercise 2).</li>
+</ul>
+<p>Why this optimum is far from <span
+class="math inline">\(\lambda\)</span>’s, and what changes when the
+phage population is growing rather than at equilibrium, is in the <a
+href="#additional-material.-lysis-in-a-growing-population">additional
+material</a>.</p>
+<h2 id="pairwise-invasibility-plots">Pairwise invasibility plots</h2>
+<p>The same reasoning works for any trait, and any model. Take a
+resident population with trait <span class="math inline">\(x\)</span> at
+its ecological equilibrium, and a rare mutant with trait <span
+class="math inline">\(x&#39;\)</span>. Compute from the model the growth
+rate of the mutant when rare, the invasion fitness <span
+class="math inline">\(S_{x&#39;}(x)\)</span>, exactly as above. What
+matters is its sign, and it can be drawn in the plane of the two
+traits.</p>
+<ul>
+<li>On the diagonal, <span class="math inline">\(x&#39;=x\)</span>,
+<span class="math inline">\(S=0\)</span>: a mutant identical to the
+resident is neutral.</li>
+<li>There can be other curves where <span
+class="math inline">\(S=0\)</span>, and the two curves cut the plane
+into regions of alternating sign.</li>
+<li>For the lysis time, <span
+class="math inline">\(S_{T&#39;}(T)\)</span> is a positive function
+times <span class="math inline">\(f(T&#39;)-f(T)\)</span>: it has the
+sign of <span class="math inline">\(f(T&#39;)-f(T)\)</span>, and the
+second curve is <span
+class="math inline">\(f(T&#39;)=f(T)\)</span>.</li>
+</ul>
+<div class="callout callout-figure">
+<p><span class="callout-title">Pairwise invasibility plot</span></p>
+<p>Chemostat with <span class="math inline">\(d=0.2\)</span>/h, <span
+class="math inline">\(\nu\)</span> and <span
+class="math inline">\(T_E\)</span> from <span
+class="math inline">\(\lambda\)</span>. Shaded and <span
+class="math inline">\(+\)</span>: a mutant with lysis time <span
+class="math inline">\(T&#39;\)</span> invades a resident with lysis time
+<span class="math inline">\(T\)</span>. The two boundaries are <span
+class="math inline">\(T&#39;=T\)</span> and the other solution of <span
+class="math inline">\(f(T&#39;)=f(T)\)</span>. Along the diagonal the
+resident is pushed towards <span class="math inline">\(T^*\)</span> from
+both sides, and at <span class="math inline">\(T^*\)</span> no mutant
+can invade. Triangle: where <span class="math inline">\(\lambda\)</span>
+actually lyses.</p>
+<p><img src="material/l13-pip-lysis.png" /></p>
+</div>
+<p>This picture is a <em>pairwise invasibility plot</em> (<a
+href="https://doi.org/10.1023/a:1006554906681">Geritz et al. 1998</a>),
+and the evolutionary outcome can be read from it. Start from a resident
+with a short lysis time. A mutant that lyses earlier falls in a <span
+class="math inline">\(-\)</span> region and is lost. A mutant that lyses
+a little later falls in a <span class="math inline">\(+\)</span> region,
+invades, and becomes the new resident; then the next one does the same.
+Step by step along the diagonal, the resident climbs towards <span
+class="math inline">\(T^*\)</span>, and from a long lysis time it comes
+down. <span class="math inline">\(T^*\)</span> attracts, and sits in a
+column that is entirely <span class="math inline">\(-\)</span>: nothing
+invades it. A strategy that cannot be invaded is an ESS, and one that is
+also approached from nearby is called <em>continuously stable</em>.</p>
+<h2 id="how-fast-a-trait-moves">How fast a trait moves</h2>
+<p>To follow a trait in time, and not only to ask where it stops: a
+resident with trait <span class="math inline">\(x\)</span>, and mutants
+with trait <span class="math inline">\(x+\Delta x\)</span>. Since <span
+class="math inline">\(S_x(x)=0\)</span>,</p>
+<p><span class="math display">\[
+S_{x+\Delta x}(x) = S_{x+\Delta x}(x) - S_x(x) \simeq \Delta
+x\,\left.\frac{\partial S_{x&#39;}(x)}{\partial
+x&#39;}\right|_{x&#39;=x} :
+\]</span></p>
+<p>for small mutations, how fast mutants invade is set by the slope of
+the invasion fitness at the diagonal. The details put together three
+things the course already has.</p>
+<ul>
+<li>Mutants appear. With a mutation probability <span
+class="math inline">\(U\)</span> per birth, a resident population of
+<span class="math inline">\(\bar N\)</span> individuals with birth rate
+<span class="math inline">\(b\)</span> produces <span
+class="math inline">\(U\,b\,\bar N\)</span> mutants per unit time.</li>
+<li>A mutant’s trait is <span
+class="math inline">\(x&#39;=x+\Delta\)</span>, with <span
+class="math inline">\(\Delta\)</span> drawn from a symmetric
+distribution <span class="math inline">\(M(\Delta)\)</span> of variance
+<span class="math inline">\(\sigma^2\)</span>, small.</li>
+<li>Almost all of them are lost. A mutant with invasion fitness <span
+class="math inline">\(S_{x&#39;}(x)&gt;0\)</span> is a birth–death
+process with birth rate <span class="math inline">\(b\)</span> and death
+rate <span class="math inline">\(b-S\)</span>, so it establishes with
+probability <span class="math inline">\(S_{x&#39;}(x)/b\)</span> — the
+argument of <a
+href="l10.html#the-fate-of-a-new-mutation-is-decided-while-it-is-rare">L10</a>,
+which came from <a href="l2.html#extinction-probability">L2</a>. Mutants
+with <span class="math inline">\(S&lt;0\)</span> are lost.</li>
+</ul>
+<p>Assume mutations are rare enough that each one is settled before the
+next arrives, so the population is always monomorphic. Then the trait
+moves by <span class="math inline">\(\Delta\)</span> at rate <span
+class="math inline">\(U b \bar N\times S/b\)</span>, and for small <span
+class="math inline">\(\Delta\)</span>, <span
+class="math inline">\(S_{x+\Delta}(x)\simeq\Delta\,\partial_{x&#39;}S\)</span>:</p>
+<p><span class="math display">\[
+\frac{dx}{dt} = U\,b\,\bar N\!\!\int\!\! d\Delta\,
+M(\Delta)\,\Delta\,\frac{\max\bigl(0,\Delta\,\partial_{x&#39;}S\bigr)}{b}
+= U\,\bar N\,\partial_{x&#39;}S
+\!\!\int_{\Delta\,\partial_{x&#39;}S&gt;0}\!\!\!\!
+\Delta^2M(\Delta)\,d\Delta ,
+\]</span></p>
+<p>and since only half of a symmetric kernel pushes the right way, the
+integral is <span class="math inline">\(\sigma^2/2\)</span>:</p>
+<p><span class="math display">\[
+\boxed{\ \frac{dx}{dt} = \frac12\,U\,\sigma^2\,\bar
+N(x)\;\left.\frac{\partial S_{x&#39;}(x)}{\partial
+x&#39;}\right|_{x&#39;=x}\ }
+\]</span></p>
+<p>the <em>canonical equation of adaptive dynamics</em> (<a
+href="https://doi.org/10.1007/bf02409751">Dieckmann &amp; Law 1996</a>).
+The trait climbs the invasion fitness, at a speed set by how many
+mutations arrive and how large they are (<span
+class="math inline">\(U\sigma^2\bar N\)</span>).</p>
+<h3 id="when-does-evolution-optimize">When does evolution optimize?</h3>
+<p>Suppose the invasion fitness is a difference,</p>
+<p><span class="math display">\[
+S_{x&#39;}(x) = F(x&#39;) - F(x) .
+\]</span></p>
+<p>Then <span
+class="math inline">\(\partial_{x&#39;}S|_{x&#39;=x}=F&#39;(x)\)</span>,
+the canonical equation is <span class="math inline">\(dx/dt\propto
+F&#39;(x)\)</span>, and evolution is a gradient ascent: it maximizes
+<span class="math inline">\(F\)</span>. The lysis time is this case in
+all but name: <span class="math inline">\(S_{T&#39;}(T)\)</span> has the
+sign of <span class="math inline">\(f(T&#39;)-f(T)\)</span>, and the
+trait climbs <span class="math inline">\(f\)</span>. It worked because
+of one accident: the environment the resident creates is a single
+number, the host density, and it entered <span
+class="math inline">\(R_0\)</span> as a factor that the mutant and the
+resident share.</p>
+<p>This is the exception, not the rule (<a
+href="https://doi.org/10.2307/3545651">Mylius &amp; Diekmann 1995</a>).
+In general <span class="math inline">\(S_{x&#39;}(x)\)</span> cannot be
+written as a difference: as soon as the residents set two independent
+things — a resource level <em>and</em> a predator density, say — which
+strategy is better can depend on which resident is there, and there is
+no <span class="math inline">\(F\)</span> to maximize. The canonical
+equation is then a dynamical system like any other, with possibly
+several fixed points, cycles, and all the rest. “The fittest” is not a
+property of a genome: it is a property of a genome <em>and</em> the
+population it sits in.</p>
+<p>Its fixed points are the <em>singular</em> strategies <span
+class="math inline">\(x^*\)</span>, where the gradient vanishes, <span
+class="math inline">\(\partial_{x&#39;}S|_{x&#39;=x=x^*}=0\)</span>. Two
+questions about each, and they are independent.</p>
+<ul>
+<li><strong>Is it reached?</strong> <em>Convergence stability</em>: the
+stability of <span class="math inline">\(x^*\)</span> as a fixed point
+of the canonical equation, the gradient pointing towards it from both
+sides.</li>
+<li><strong>Can it be invaded?</strong> <em>Evolutionary stability</em>:
+<span class="math inline">\(\partial^2_{x&#39;}S|_{x^*}&lt;0\)</span>, a
+maximum of the mutant’s fitness, so nothing nearby grows.</li>
+</ul>
+<p>Convergence stable and uninvadable is an endpoint. Convergence stable
+and <strong>invadable</strong> is the interesting one: the population is
+pulled to <span class="math inline">\(x^*\)</span> and then split by
+selection into two strategies on either side. This is <em>evolutionary
+branching</em>, and it is how one lineage becomes two without any
+geography (<a href="https://doi.org/10.1023/a:1006554906681">Geritz et
+al. 1998</a>).</p>
+<p>This also closes a question left open in <a
+href="l8.html#outcomes">L8</a>: what selection maximizes, if anything.
+Sometimes a function of the trait, always the invasion fitness set by
+the resident, and nothing at all like “progress”.</p>
+<h2 id="both-sides-move">Both sides move</h2>
+<p>Now the bacteria evolve too. What should they change? The receptor:
+<span class="math inline">\(\lambda\)</span> gets in through LamB, which
+is how <em>E. coli</em> takes up maltose. A receptor the phage cannot
+grip is a receptor that does not take up sugar well either. That is the
+tradeoff on the host’s side, and it is why the arms race does not simply
+end with a resistant bacterium — although sometimes it does, when the
+cell has another way to eat (<a
+href="l12.html#phages-and-bacteria">L12</a>: in Bohannan &amp; Lenski’s
+chemostats, resistant mutants appear after 200 hours and the
+oscillations stop).</p>
+<p>Follow <a href="https://doi.org/10.1073/pnas.0504062102">Weitz,
+Hartman &amp; Levin 2005</a>. Give the bacteria a one-dimensional trait
+<span class="math inline">\(x\)</span>, the shape of the receptor, and
+the phage a trait <span class="math inline">\(y\)</span>, the shape of
+the tail fiber. Two Gaussians say everything:</p>
+<p><span class="math display">\[
+r(x) = r_0\,e^{-(x-x_0)^2/2\xi_n^2} ,
+\qquad
+\phi(x,y) = \phi_0\,e^{-(x-y)^2/2\xi_v^2} .
+\]</span></p>
+<p>The bacteria grow best with the receptor at <span
+class="math inline">\(x_0\)</span>, the shape that imports nutrients
+best, over a width <span class="math inline">\(\xi_n\)</span>: the
+<strong>uptake range</strong>. A phage <span
+class="math inline">\(y\)</span> adsorbs best to the host whose receptor
+matches it, <span class="math inline">\(x=y\)</span>, over a width <span
+class="math inline">\(\xi_v\)</span>: the <strong>host range</strong>.
+The lock and the key are imperfect, which is what the cross-adsorption
+studies of <span class="math inline">\(\lambda\)</span> on <em>lamB</em>
+mutants show. A mutation of the host moves <span
+class="math inline">\(x\)</span>, and changes at once its growth and how
+well the phage grips it; a mutation of the phage moves <span
+class="math inline">\(y\)</span>. Without the phage the host would
+simply sit at <span class="math inline">\(x_0\)</span>. With the phage
+there, it may pay to move away, and the phage will follow.</p>
+<p>For the model, forget the latent period:</p>
+<p><span class="math display">\[
+\frac{dN}{dt} = r(x)\,N\left(1-\frac{N}{N_{\max}}\right) - \phi(x,y)\,NV
+- dN ,
+\qquad
+\frac{dV}{dt} = B\,\phi(x,y)\,NV - dV .
+\]</span></p>
+<p><span class="math inline">\(B\)</span> is the burst size, now a fixed
+number. Free phages lost by adsorbing are not subtracted, as on board
+20.4 and in Weitz et al.: that replaces <span
+class="math inline">\(B-1\)</span> by <span
+class="math inline">\(B\)</span> and changes nothing. Weitz et al. write
+the bacteria in a chemostat with an explicit resource instead of a
+logistic term; the calculation below goes through unchanged, with their
+uptake-limited growth rate in place of <span
+class="math inline">\(r(x)(1-\bar N/N_{\max})\)</span>.</p>
+<h3 id="the-ecology-first">The ecology first</h3>
+<p>For fixed traits the resident settles down. From <span
+class="math inline">\(dV/dt=0\)</span>, exactly as in L12,</p>
+<p><span class="math display">\[
+\bar N(x,y) = \frac{d}{B\,\phi(x,y)} :
+\]</span></p>
+<p>the phage sets the bacterial density, and a badly matched phage
+(small <span class="math inline">\(\phi\)</span>) needs more bacteria.
+Call <span class="math inline">\(q(x,y)=r(x)\bigl(1-\bar
+N/N_{\max}\bigr)\)</span> the per-capita growth of the bacteria at that
+density; then <span class="math inline">\(dN/dt=0\)</span> gives</p>
+<p><span class="math display">\[
+\phi(x,y)\,\bar V = q(x,y) - d ,
+\]</span></p>
+<p>which requires <span class="math inline">\(q&gt;d\)</span> for the
+pair to persist at all.</p>
+<h3 id="the-two-invasion-fitnesses">The two invasion fitnesses</h3>
+<p><strong>The phage.</strong> A mutant phage <span
+class="math inline">\(y&#39;\)</span> in the environment <span
+class="math inline">\((\bar N,\bar V)\)</span> made by the
+residents:</p>
+<p><span class="math display">\[
+S^V_{y&#39;}(x,y) = B\,\phi(x,y&#39;)\,\bar N - d =
+d\left(\frac{\phi(x,y&#39;)}{\phi(x,y)}-1\right) .
+\]</span></p>
+<p>Nothing but the ratio of the two adsorption rates. A mutant phage
+invades if and only if it adsorbs better to the current host, so the
+phage climbs straight towards <span
+class="math inline">\(y=x\)</span>:</p>
+<p><span class="math display">\[
+\left.\frac{\partial S^V_{y&#39;}}{\partial y&#39;}\right|_{y&#39;=y} =
+d\,\frac{x-y}{\xi_v^2} .
+\]</span></p>
+<p><strong>The bacteria.</strong> A mutant host <span
+class="math inline">\(x&#39;\)</span> grows at</p>
+<p><span class="math display">\[
+S^N_{x&#39;}(x,y) = r(x&#39;)\left(1-\frac{\bar N}{N_{\max}}\right) -
+\phi(x&#39;,y)\,\bar V - d .
+\]</span></p>
+<p>Using the resident’s own balance to eliminate <span
+class="math inline">\(\bar V\)</span>,</p>
+<p><span class="math display">\[
+\left.\frac{\partial S^N_{x&#39;}}{\partial x&#39;}\right|_{x&#39;=x}
+= -\frac{x-x_0}{\xi_n^2}\,q(x,y) \;+\;
+\frac{x-y}{\xi_v^2}\,\bigl(q(x,y)-d\bigr) .
+\]</span></p>
+<p>Two forces, and they are the tradeoff: the first pulls the receptor
+back to the shape that eats best, the second pushes it <em>away</em>
+from the phage. Which wins depends on how much of the bacteria’s
+mortality is the phage (<span class="math inline">\(q-d\)</span>, the
+phage-caused part) and on the two widths.</p>
+<p>The canonical equations are then <span class="math inline">\(\dot x =
+k_n \bar N\,\partial_{x&#39;}S^N\)</span> and <span
+class="math inline">\(\dot y = k_v \bar
+V\,\partial_{y&#39;}S^V\)</span>, with <span
+class="math inline">\(k=\tfrac12U\sigma^2\)</span> for each: a dynamical
+system in the plane of the two traits. There is one fixed point with
+both present, the <em>matched state</em> <span
+class="math inline">\(x=y=x_0\)</span>: the host at its best receptor,
+the phage perfectly tuned to it.</p>
+<h3 id="three-regimes">Three regimes</h3>
+<p>Linearize around the matched state. Both gradients vanish there, so
+the derivatives of <span class="math inline">\(\bar N\)</span> and <span
+class="math inline">\(\bar V\)</span> drop out, and only the gradients
+need to be differentiated. Writing <span
+class="math inline">\(N_c\)</span>, <span
+class="math inline">\(V_c\)</span> for the densities at the matched
+state and <span class="math inline">\(P=\phi_0V_c\)</span> for the phage
+pressure there (so that <span
+class="math inline">\(q_c=d+P\)</span>),</p>
+<p><span class="math display">\[
+J = \begin{pmatrix} a &amp; b\\ c &amp; -c \end{pmatrix} ,
+\qquad
+a = k_nN_c\left[\frac{P}{\xi_v^2}-\frac{d+P}{\xi_n^2}\right] ,
+\qquad
+b = -\,k_nN_c\,\frac{P}{\xi_v^2} ,
+\qquad
+c = \frac{k_vV_c\,d}{\xi_v^2} .
+\]</span></p>
+<p>The off-diagonal <span class="math inline">\(b\)</span> is the host
+fleeing, <span class="math inline">\(c\)</span> the phage chasing. The
+determinant is <span class="math inline">\(-c\,(a+b)\)</span>, and in
+<span class="math inline">\(a+b\)</span> the two escape terms <span
+class="math inline">\(P/\xi_v^2\)</span> cancel:</p>
+<p><span class="math display">\[
+\det J = c\,k_nN_c\,\frac{d+P}{\xi_n^2} &gt; 0 ,
+\]</span></p>
+<p>always. So, as for the saturating predator of <a
+href="l12.html#three-regimes">L12</a>, the trace decides, and <span
+class="math inline">\(\operatorname{tr}J=a-c\)</span>.</p>
+<p>The bracket in <span class="math inline">\(a\)</span> is exactly
+<span class="math inline">\(\partial^2_{x&#39;}S^N\)</span> at the
+matched state: the host is <strong>uninvadable</strong> there when it is
+negative, that is when</p>
+<p><span class="math display">\[
+\boxed{\ \frac{\xi_n}{\xi_v} &lt; \sqrt{1+\frac{d}{\phi_0V_c}}\ }
+\]</span></p>
+<p>Read it as a competition between the two widths. If the uptake range
+is narrow, the host cannot move its receptor far without starving, and
+it stays put: the phage settles on it. If the uptake range is wide
+compared with the phage’s host range, the host can step aside into a
+shape the phage grips badly and still eat, and selection pushes it off
+the optimum in both directions at once. The term under the square root
+is the ecology: the more of the host’s death is the phage (<span
+class="math inline">\(P\)</span> large), the more it pays to move.</p>
+<p>Three cases follow, where</p>
+<p><span class="math display">\[
+\Lambda = \frac{k_nN_c}{k_vV_c}
+\]</span></p>
+<p>measures how much faster the host trait moves than the phage trait —
+more hosts, or a higher mutation rate per host, make <span
+class="math inline">\(\Lambda\)</span> large.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>condition</th>
+<th>outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one matched pair</td>
+<td><span
+class="math inline">\(\xi_n/\xi_v&lt;\sqrt{1+d/P}\)</span></td>
+<td><span class="math inline">\(a&lt;0\)</span>, so <span
+class="math inline">\(\operatorname{tr}J&lt;0\)</span>: the matched
+state attracts and cannot be invaded. A co-ESS</td>
+</tr>
+<tr>
+<td>branching</td>
+<td><span class="math inline">\(\xi_n/\xi_v&gt;\sqrt{1+d/P}\)</span> and
+<span class="math inline">\(\Lambda&lt;\Lambda_H\)</span></td>
+<td>the matched state attracts but is invadable: the host splits into
+several strains, and the phage follows</td>
+</tr>
+<tr>
+<td>Red Queen</td>
+<td><span class="math inline">\(\xi_n/\xi_v&gt;\sqrt{1+d/P}\)</span> and
+<span class="math inline">\(\Lambda&gt;\Lambda_H\)</span></td>
+<td><span class="math inline">\(\operatorname{tr}J&gt;0\)</span>: the
+matched state repels, and the traits cycle forever</td>
+</tr>
+</tbody>
+</table>
+<p>with the Hopf line <span class="math inline">\(\Lambda_H\)</span>
+given by <span class="math inline">\(a=c\)</span>, that is</p>
+<p><span class="math display">\[
+\Lambda_H =
+\frac{d}{\xi_v^2}\left[\frac{P}{\xi_v^2}-\frac{d+P}{\xi_n^2}\right]^{-1}
+.
+\]</span></p>
+<p><strong>This is the Hopf bifurcation of <a
+href="l12.html#hopf-bifurcation">L12</a> one level up.</strong> There it
+was densities that stopped settling and started cycling; here it is
+traits, on a much slower clock. The machinery — trace, determinant, a
+pair of complex eigenvalues crossing the imaginary axis, a limit cycle
+on the other side — is the same.</p>
+<div class="callout callout-figure">
+<p><span class="callout-title">Where each outcome lives</span></p>
+<p>The three regimes against the ratio of widths and the ratio of trait
+speeds, for <span class="math inline">\(\phi_0V_c/d=0.25\)</span> (the
+value of Weitz et al.’s chemostat, Table 1), where the threshold is
+<span class="math inline">\(\xi_n/\xi_v=2.24\)</span>. Dots: the two
+cases of the next figure. Computed here.</p>
+<p><img src="material/l13-coevo-regimes.png" /></p>
+</div>
+<div class="callout callout-figure">
+<p><span class="callout-title">Chasing in trait space</span></p>
+<p>Two runs of the canonical equations from the same start (square), at
+<span class="math inline">\(\xi_n/\xi_v=4\)</span>: at <span
+class="math inline">\(\Lambda=3\)</span> the traits spiral in to the
+matched state (orange dot), at <span
+class="math inline">\(\Lambda=8\)</span> they spiral out to a limit
+cycle. Dashed: the matched line <span
+class="math inline">\(y=x\)</span>. The arrow gives the direction.
+Logistic host with <span class="math inline">\(r_0=0.26\)</span>/h,
+<span class="math inline">\(N_{\max}=9\times10^5\)</span> per ml, <span
+class="math inline">\(d=0.2\)</span>/h, <span
+class="math inline">\(B=71\)</span>, <span
+class="math inline">\(\phi_0=6.2\times10^{-8}\)</span> ml/h, chosen so
+that <span class="math inline">\(\phi_0V_c/d=0.25\)</span> as in Weitz
+et al. Computed here.</p>
+<p><img src="material/l13-coevo-flow.png" /></p>
+</div>
+<div class="callout callout-figure">
+<p><span class="callout-title">The Red Queen</span></p>
+<p>The same cycle in time, <span
+class="math inline">\(\Lambda=8\)</span>. The host (black) leads the
+phage (orange) by about a tenth of a period and swings 1.4 times as far.
+Both return exactly to where they started.</p>
+<p><img src="material/l13-coevo-timeseries.png" /></p>
+</div>
+<div class="callout callout-figure">
+<p><span class="callout-title">Coevolution, interactive</span></p>
+<p>Move the two ratios, or click in the regime panel. Drag the start in
+the trait plane. The dot at the matched state is filled when it
+attracts.</p>
+<iframe class="widget" src="material/l13-coevolution.html" title="L13-coevolution" loading="lazy" style="display:block;width:100%;height:520px;border:0;margin:.6rem 0">
+</iframe>
+<script>if(!window.__widgetResize){window.__widgetResize=1;addEventListener('message',function(e){var h=e.data&&e.data.widgetHeight;if(!h)return;document.querySelectorAll('iframe.widget').forEach(function(f){if(f.contentWindow===e.source)f.style.height=h+'px';});});}</script>
+</div>
+<h3 id="what-the-cycle-means">What the cycle means</h3>
+<p>On the cycle the host is evolutionarily escaping the phage, and the
+phage is following. The phage is always a little behind: it adapts to
+the host of a moment ago. The host runs from it, pays for running by
+growing more slowly, and is pulled back towards <span
+class="math inline">\(x_0\)</span>; by then the phage has caught up with
+where the host was, and the host runs the other way. How far it runs —
+the size of the cycle — is set by how much it is willing to pay away
+from its best receptor, that is by <span
+class="math inline">\(\xi_n\)</span>.</p>
+<p>Three things are worth saying out loud.</p>
+<ul>
+<li><strong>Nothing improves.</strong> Both traits move all the time,
+and both densities with them — <span class="math inline">\(\bar
+N=d/(B\phi)\)</span> rises whenever the phage falls behind — but after
+one period everything is exactly back where it started. There is
+continuous selection, continuous genetic change, and no progress — <a
+href="https://en.wikipedia.org/wiki/Red_Queen_hypothesis">Van Valen
+1973</a>’s Red Queen, who must run to stay in the same place. It is the
+sharpest version of the statement in <a
+href="l8.html#what-evolution-is-not">L8</a> that evolution has no
+direction. There is no fitness function being climbed: given this phage,
+the host gains by moving one way, which makes it pay for the phage to
+move, which changes which way the host should go.</li>
+<li><strong>It is the traits that cycle, not the numbers.</strong> In
+L12 the densities oscillated and the traits were fixed; here it is the
+other way round. Real systems do both at once, on timescales that are
+not always well separated: when the prey evolves on the ecological
+timescale, the predator–prey cycle itself changes shape (<a
+href="https://doi.org/10.1038/nature01767">Yoshida et al. 2003</a>, the
+rotifers and algae of <a
+href="l12.html#additional-material.-crossing-the-hopf-bifurcation-in-a-chemostat">L12</a>).</li>
+<li><strong>One dimension is a strong assumption.</strong> On a line, a
+host that runs far enough starves, and has to come back: that is what
+closes the cycle. With many traits there is more room to escape, and the
+chase need not close on itself.</li>
+</ul>
+<p>The same chase, with the roles reversed, is familiar from influenza.
+A bacterium escapes by changing its receptor, and the phage follows. We
+do not need to change our receptors: our immune system learns to
+recognize the virus, and the virus escapes by changing its surface
+proteins, a few steps ahead of the immunity of the population. That is
+why there are new infections every year, and why the vaccine is updated
+every year. The equations would be different (the virus pays for being
+matched by the immune memory, not the host), but the picture of one side
+chasing the other in trait space is the same, and a chase has a
+direction: anticipating it is what choosing next year’s vaccine strain
+is about.</p>
+<h3 id="predation-makes-diversity">Predation makes diversity</h3>
+<p>The middle regime deserves a line of its own. With one resource and
+no phage, this model has exactly one surviving bacterial strain: <span
+class="math inline">\(r(x)\)</span> has a single maximum, and
+competitive exclusion (<a
+href="l11.html#competitive-exclusion-in-general">L11</a>) does the rest.
+Add the phage and the host branches: several bacterial strains, each in
+a different shape, each with its own phage. Weitz et al. find up to
+three bacterial and three phage <em>quasispecies</em> coexisting in
+stochastic simulations of their version of the model, on one resource,
+once <span class="math inline">\(\xi_n&gt;2.2\,\xi_v\)</span>.</p>
+<p>So a predator can carry more species than the resources alone allow,
+and the ones that do best in numbers are the ones that eat
+<em>worst</em>, because they are the ones the phage grips badly. This is
+one of Hutchinson’s own answers to the paradox of the plankton, and it
+comes back in L17 of the plan.</p>
+<h2 id="additional-material.-lysis-in-a-growing-population">Additional
+material. Lysis in a growing population</h2>
+<h3 id="the-chemostat-optimum-is-far-from-λ">The chemostat optimum is
+far from λ</h3>
+<p>Put <span class="math inline">\(\lambda\)</span>’s own parameters
+into <span class="math inline">\(T^*=T_E+1/d\)</span>. In a chemostat at
+<span class="math inline">\(d=0.2\)</span>/h, <span
+class="math inline">\(1/d=5\)</span> hours:</p>
+<p><span class="math display">\[
+T^* = 29\ \text{min} + 300\ \text{min} = 329\ \text{min} ,
+\qquad
+B(T^*) = 2300 .
+\]</span></p>
+<p><span class="math inline">\(\lambda\)</span> lyses at 51 minutes with
+a burst of 170. The prediction is off by a factor of six, and in the
+direction of the cap: a cell cannot make more than about 1000 phages (<a
+href="https://doi.org/10.1534/genetics.105.045922">Wang 2006</a>, from
+Reader &amp; Siminovitch 1971), which is reached at 159 minutes, still
+three times the real value.</p>
+<p>Something in the setting is wrong, not in the algebra. In a chemostat
+at steady state the phage population is <em>not growing</em>: a phage’s
+only competitor for the future is the washout. Wang’s assay is not that,
+and neither is most of what a phage meets in the world.</p>
+<h3 id="marginal-value">Marginal value</h3>
+<p>Take instead a phage population growing exponentially on hosts at a
+fixed density <span class="math inline">\(N\)</span> — a bloom, a fresh
+culture, the first hours of an infection. The right measure of fitness
+is no longer <span class="math inline">\(R_0\)</span> but the rate <span
+class="math inline">\(\rho\)</span> at which the population grows,
+because the type with the larger <span
+class="math inline">\(\rho\)</span> takes over (<a
+href="https://doi.org/10.1016/0169-5347(92)90073-k">Metz, Nisbet &amp;
+Geritz 1992</a>).</p>
+<p>To get <span class="math inline">\(\rho\)</span>, count offspring
+discounted by when they arrive. A phage adsorbs at age <span
+class="math inline">\(\tau\)</span> with density <span
+class="math inline">\(\phi N\,e^{-(\phi N+d)\tau}\)</span>, and its
+<span class="math inline">\(B(T)e^{-dT}\)</span> offspring appear at age
+<span class="math inline">\(\tau+T\)</span>. The population grows at the
+rate <span class="math inline">\(\rho\)</span> for which the discounted
+offspring number is exactly one:</p>
+<p><span class="math display">\[
+1 = \int_0^\infty \!\!d\tau\; \phi N\,e^{-(\phi
+N+d)\tau}\;e^{-\rho(\tau+T)}\;B(T)\,e^{-dT}
+= \frac{\phi N}{\phi N+d+\rho}\;B(T)\,e^{-(\rho+d)T} .
+\]</span></p>
+<p>This is the <em>Euler–Lotka equation</em>. It is the equation for
+<span class="math inline">\(g\)</span> of <a
+href="#can-a-single-phage-invade">Can a single phage invade?</a>, with
+<span class="math inline">\(\rho\)</span> in place of <span
+class="math inline">\(g\)</span> and <span
+class="math inline">\(N\)</span> in place of <span
+class="math inline">\(N^*\)</span> (divide both sides there by <span
+class="math inline">\(\phi N^*+d+g\)</span>): there it gave the growth
+of a rare phage on bacteria held fixed, here that of a whole population.
+At <span class="math inline">\(\rho=0\)</span> it is <span
+class="math inline">\(R_0=1\)</span>.</p>
+<p>Now maximize <span class="math inline">\(\rho\)</span> over <span
+class="math inline">\(T\)</span> at fixed <span
+class="math inline">\(N\)</span>. Write the equation as <span
+class="math inline">\(F(\rho,T)=0\)</span> with</p>
+<p><span class="math display">\[
+F = \ln B(T) - (\rho+d)T + \ln\frac{\phi N}{\phi N+d+\rho} .
+\]</span></p>
+<p>At the maximum <span class="math inline">\(d\rho/dT=0\)</span>, so
+<span class="math inline">\(\partial F/\partial T=0\)</span>, and the
+second term in <span class="math inline">\(F\)</span> does not depend on
+<span class="math inline">\(T\)</span>:</p>
+<p><span class="math display">\[
+\boxed{\ \frac{B&#39;(T)}{B(T)} = \rho + d\ }
+\qquad\Longrightarrow\qquad
+T^* = T_E + \frac{1}{\rho+d} .
+\]</span></p>
+<p>Lyse when the <em>marginal</em> rate of gain inside the cell, <span
+class="math inline">\(B&#39;/B\)</span>, has fallen to the rate at which
+the population outside is compounding. This is <a
+href="https://doi.org/10.1016/0040-5809(76)90040-x">Charnov 1976</a>’s
+<strong>marginal value theorem</strong>, the result that tells a forager
+when to leave a patch; <a
+href="https://doi.org/10.1007/bf01237884">Wang, Dykhuizen &amp;
+Slobodkin 1996</a> first applied it to lysis. The chemostat is the case
+<span class="math inline">\(\rho=0\)</span>.</p>
+<p>The formula is implicit — <span class="math inline">\(\rho\)</span>
+is itself the thing being maximized — but it says everything
+qualitatively:</p>
+<ul>
+<li><strong>More hosts, earlier lysis.</strong> More hosts means a
+larger <span class="math inline">\(\rho\)</span>, so a steeper discount,
+so a shorter wait.</li>
+<li><strong>Better hosts, earlier lysis.</strong> A larger maturation
+rate <span class="math inline">\(\nu\)</span> raises <span
+class="math inline">\(\rho\)</span> too.</li>
+<li>Both are predictions about how the optimum <em>moves</em>, which is
+what can be tested.</li>
+</ul>
+<div class="callout callout-figure">
+<p><span class="callout-title">The optimum moves with the host
+density</span></p>
+<p>Growth rate against lysis time, from the Euler–Lotka equation with
+<span class="math inline">\(\lambda\)</span>’s <span
+class="math inline">\(\nu\)</span>, <span
+class="math inline">\(T_E\)</span> and <span
+class="math inline">\(d\)</span>, at four host densities (using <span
+class="math inline">\(\phi=10^{-8}\)</span> ml per cell per hour).
+Triangles: the optimum. Black: the density fitted to Wang’s assay.</p>
+<p><img src="material/l13-lysis-optimum.png" /></p>
+</div>
+<h3 id="back-to-the-11-strains">Back to the 11 strains</h3>
+<p>Wang’s assay runs for 5 hours on a host population that grows from
+<span class="math inline">\(3\times10^5\)</span> to about <span
+class="math inline">\(10^8\)</span> cells/ml, so there is one thing the
+model does not know: the host density the phages effectively
+experienced. Fit that single number to the 11 fitness values, with <span
+class="math inline">\(\nu\)</span>, <span
+class="math inline">\(T_E\)</span> and <span
+class="math inline">\(d\)</span> all measured independently, and the
+model gives</p>
+<p><span class="math display">\[
+\phi N = 0.25\ \text{/h}
+\quad(N\approx2.5\times10^7\ \text{cells/ml}) ,
+\qquad
+T^* = 49\ \text{min} ,
+\qquad
+\rho(T^*) = 2.85\ \text{/h} .
+\]</span></p>
+<p>A check of the self-consistency: <span
+class="math inline">\(T_E+1/(\rho+d) = 29 + 60/(2.85+0.16) = 49\)</span>
+min. The fitted host density is where the culture sits in the middle of
+the assay, and the predicted optimum is 49 minutes against 45 for a
+quadratic fit through the data (Wang’s, of every replicate; 45.4 here,
+of the 11 means) and 51 for the wild type.</p>
+<p>Where it fails: the two strains at 54 and 55 minutes lie 0.7/h below
+the model. Both carry a holin from a different phage, HK97, rather than
+a point mutation in <span class="math inline">\(\lambda\)</span>’s own
+<span class="math inline">\(S\)</span> — their alleles plausibly change
+more than the clock, which is exactly the assumption the experiment
+rests on. Wang also notes that his optimum exists only because of the
+single 28-minute strain, and that no allele lysing between 29 and 35 or
+between 43 and 51 minutes was available.</p>
+<h3 id="evolving-the-lysis-time-on-purpose">Evolving the lysis time on
+purpose</h3>
+<p>The sharper test is to let a phage evolve and see where it goes. <a
+href="https://doi.org/10.1111/j.1558-5646.2007.00132.x">Heineman &amp;
+Bull 2007</a> did it with T7, adapting it under dense hosts (which
+should select early lysis) and sparse hosts (late lysis). T7 evolved
+close to the predicted optimum under dense hosts, and not under sparse
+hosts: one line changed genetically with no measurable change in lysis
+time, the other moved only part of the way. Their diagnosis is that the
+tradeoff itself was violated — a trait outside the postulated tradeoff
+evolved as well — rather than that the right mutations were missing. The
+optimality calculation gives the direction and roughly the position, and
+fails when its one assumption, that the only way to get more progeny is
+to wait, stops being true.</p>
+<h2
+id="additional-material.-the-phage-minimizes-the-bacteria">Additional
+material. The phage minimizes the bacteria</h2>
+<p>There is a second way to read the best lysis time. At the resident’s
+equilibrium,</p>
+<p><span class="math display">\[
+\bar N(T) = \frac{d}{\phi\,\bigl(f(T)-1\bigr)} ,
+\]</span></p>
+<p>so maximizing <span class="math inline">\(f\)</span> is the same as
+<strong>minimizing <span class="math inline">\(\bar N\)</span></strong>.
+The winning phage is the one that can persist on the fewest bacteria,
+and the sequence of invasions drives the bacteria down to the lowest
+density any phage strategy can sustain.</p>
+<p>This is the <span class="math inline">\(R^*\)</span> rule of <a
+href="l11.html#the-r-rule">L11</a>, with the bacteria in the role of the
+resource and mutants in the role of competing species. It is also the
+general shape of the answer to “what does evolution optimize”, when it
+optimizes anything: not anything about the organism, but the
+environment, which is <em>pessimized</em> (<a
+href="https://doi.org/10.2307/3545651">Mylius &amp; Diekmann
+1995</a>).</p>
+<h2 id="exercises">Exercises</h2>
+<ol type="1">
+<li>Derive the equation for <span class="math inline">\(g\)</span> in <a
+href="#can-a-single-phage-invade">Can a single phage invade?</a> from
+the ansatz <span class="math inline">\(V=e^{gt}\)</span>, and show
+graphically that it has one real root, positive if and only if <span
+class="math inline">\(R_0&gt;1\)</span>. Then derive <span
+class="math inline">\(R_0\)</span> from the three events of <a
+href="#the-basic-reproduction-number">The basic reproduction number</a>,
+check that <span class="math inline">\(T\to0\)</span> at fixed <span
+class="math inline">\(B\)</span> gives the invasion condition of L12,
+and that with T4’s latent period the phages need at least <span
+class="math inline">\(9.5\times10^3\)</span> bacteria per ml.</li>
+<li>Repeat the calculation of <a href="#a-mutant-against-the-resident">A
+mutant against the resident</a> for a mutant that differs from the
+resident in its adsorption rate, <span
+class="math inline">\(\phi&#39;\neq\phi\)</span>, and not in <span
+class="math inline">\(T\)</span>. Does the host density drop out of the
+sign of <span class="math inline">\(g&#39;\)</span>? Which mutant wins,
+and what does that say about a trait with no tradeoff? Repeat it for a
+mutant whose free phages decay at a different rate <span
+class="math inline">\(d&#39;\)</span>: does <span
+class="math inline">\(\bar N\)</span> still cancel? (A student’s
+question in class.) Then, back to <span
+class="math inline">\(T\)</span>: show that maximizing <span
+class="math inline">\(B(T)e^{-dT}\)</span> minimizes <span
+class="math inline">\(\bar N(T)\)</span>.</li>
+<li>With <span class="math inline">\(B(T)=\nu(T-T_E)\)</span>, find
+<span class="math inline">\(T^*\)</span> and <span
+class="math inline">\(B(T^*)\)</span>, and sketch <span
+class="math inline">\(f(T)=B(T)e^{-dT}\)</span>. Now cap the burst at
+<span class="math inline">\(B_{\max}\)</span>: where is the optimum?
+With <span class="math inline">\(\nu=7.7\)</span>/min, <span
+class="math inline">\(T_E=29\)</span> min, <span
+class="math inline">\(B_{\max}=1000\)</span>, and <span
+class="math inline">\(d=0.2\)</span>/h, give both answers in
+minutes.</li>
+<li>Derive the Euler–Lotka equation of the <a
+href="#additional-material.-lysis-in-a-growing-population">additional
+material</a>, and show that at the optimum <span
+class="math inline">\(B&#39;(T)/B(T)=\rho+d\)</span>. Then show that
+<span class="math inline">\(T^*\)</span> decreases as the host density
+increases. (Hint: <span class="math inline">\(\rho\)</span> increases
+with <span class="math inline">\(N\)</span> — show that too, from the
+implicit equation.)</li>
+<li><strong>The version on the board.</strong> Suppose lysis happens at
+a constant rate <span class="math inline">\(\eta\)</span> rather than at
+a fixed time, so that infected cells obey <span
+class="math inline">\(dI/dt=\phi NV-(\eta+d)I\)</span> and free phages
+<span class="math inline">\(dV/dt=\beta\eta I-\phi NV-dV\)</span>, and
+suppose the burst size saturates, <span
+class="math inline">\(\beta(\eta)=\beta_0\eta_0/(\eta+\eta_0)\)</span>
+(board 20.2). (a) Linearize the equations for a rare mutant <span
+class="math inline">\((I&#39;,V&#39;)\)</span> about zero, in the
+environment <span class="math inline">\(\bar N\)</span> set by the
+resident, and show that the trace of the <span
+class="math inline">\(2\times2\)</span> matrix is always negative, so
+that the mutant invades exactly when the determinant is negative: <span
+class="math inline">\(\beta&#39;\eta&#39;/(\eta&#39;+d)&gt;\beta\eta/(\eta+d)\)</span>.
+The resident’s <span class="math inline">\(\bar N\)</span> cancels again
+— why? (b) Deduce that the ESS maximizes <span
+class="math inline">\(\beta(\eta)\,\eta/(\eta+d)\)</span> and that <span
+class="math inline">\(\eta_{\text{opt}}=\sqrt{\eta_0 d}\)</span>. (c)
+What happens if the burst size does not depend on <span
+class="math inline">\(\eta\)</span>? Where is the optimum then, and what
+does that say about why a tradeoff is needed at all?</li>
+<li>Pairwise invasibility plots. Draw the PIP for a singular strategy
+that is (a) convergence stable and uninvadable, (b) convergence stable
+and invadable, (c) uninvadable but not convergence stable (a “Garden of
+Eden”). Which of the four sign patterns around the diagonal belongs to
+branching?</li>
+<li>Derive the canonical equation. Where does the factor <span
+class="math inline">\(\tfrac12\)</span> come from, and where does <span
+class="math inline">\(\bar N\)</span>? Why does the speed, but not the
+direction, depend on <span class="math inline">\(U\)</span> and <span
+class="math inline">\(\sigma^2\)</span>?</li>
+<li>Coevolution. Derive <span
+class="math inline">\(S^V_{y&#39;}(x,y)=d(\phi(x,y&#39;)/\phi(x,y)-1)\)</span>
+and the gradient <span
+class="math inline">\(\partial_{x&#39;}S^N\)</span> above. Why does the
+phage’s invasion fitness not depend on how the bacteria grow at
+all?</li>
+<li>Show that <span class="math inline">\(\det J&gt;0\)</span> at the
+matched state, and that the uninvadability condition is <span
+class="math inline">\(\xi_n/\xi_v&lt;\sqrt{1+d/(\phi_0V_c)}\)</span>.
+What happens to the threshold when the phage is rare, <span
+class="math inline">\(\phi_0V_c\ll d\)</span>?</li>
+<li>In the Red Queen regime, which of <span class="math inline">\(\bar
+N\)</span>, <span class="math inline">\(\bar V\)</span> and the growth
+<span class="math inline">\(q\)</span> of the bacteria change along the
+cycle, and which do not? (Use <span class="math inline">\(\bar
+N=d/(B\phi)\)</span> and <span class="math inline">\(\phi\bar
+V=q-d\)</span>.)</li>
+<li>Separation of timescales. The canonical equation assumes each
+mutation is settled before the next appears, so that traits move much
+more slowly than densities. In Bohannan &amp; Lenski’s chemostats (<a
+href="l12.html#phages-and-bacteria">L12</a>) the density cycle has a
+period of about two days, and resistant mutants are first detected after
+about 200 hours, with <span class="math inline">\(10^4\)</span>–<span
+class="math inline">\(10^5\)</span> bacteria per ml. Is the separation
+justified there? Which figure of L12 shows it breaking down, and what
+does the breakdown look like?</li>
+<li>A single phage among <span class="math inline">\(N^*\)</span>
+bacteria (fixed), with no latent period, leaves <span
+class="math inline">\(B\)</span> phages with probability <span
+class="math inline">\(p=\phi N^*/(\phi N^*+d)\)</span>, none otherwise.
+Using the first-event argument of <a
+href="l2.html#extinction-probability">L2</a>, write the equation for the
+probability <span class="math inline">\(q\)</span> that its lineage dies
+out. With <span class="math inline">\(B=80\)</span> and <span
+class="math inline">\(p=0.26\)</span>, compute <span
+class="math inline">\(q\)</span>. Why is the establishment probability
+almost exactly <span class="math inline">\(p\)</span>?</li>
+</ol>
+<h2 id="at-home">At home</h2>
+<ul>
+<li>J. J. Bull, <a
+href="https://doi.org/10.1016/j.jtbi.2006.01.027">Optimality models of
+phage life history</a>, for the same calculation done more carefully,
+and for what it shares with the evolution of virulence.</li>
+<li>S. A. H. Geritz et al. (1998), sections 2–3, for singular strategies
+and the eight kinds of PIP.</li>
+<li>Optional: U. Dieckmann, R. Law (1996), for the canonical equation
+done properly, as a limit of a stochastic process.</li>
+<li>Optional: latent-period evolution measured directly in <em>E.
+coli</em> chemostats at two host densities (<a
+href="https://doi.org/10.1128/aem.69.12.7499-7506.2003">Abedon, Hyman
+&amp; Thomas 2003</a>).</li>
+<li>Optional: <span class="math inline">\(\lambda\)</span> evolving a
+new receptor, OmpF, after <em>E. coli</em> reduces LamB (<a
+href="https://doi.org/10.1126/science.1214449">Meyer et al. 2012</a>) —
+a key innovation in four steps, and the one place where the “imperfect
+lock and key” of this lecture is seen to break and be remade.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li>E. L. Charnov, <a
+href="https://doi.org/10.1016/0040-5809(76)90040-x">Optimal foraging,
+the marginal value theorem</a>, <em>Theor. Popul. Biol.</em>
+<strong>9</strong>, 129 (1976).</li>
+<li>B. R. Levin, F. M. Stewart, L. Chao, <a
+href="https://doi.org/10.1086/283134">Resource-limited growth,
+competition, and predation: a model and experimental studies with
+bacteria and bacteriophage</a>, <em>Am. Nat.</em> <strong>111</strong>,
+3 (1977).</li>
+<li>S. T. Abedon, <a href="https://doi.org/10.1007/bf02030117">Selection
+for bacteriophage latent period length by bacterial density</a>,
+<em>Microb. Ecol.</em> <strong>18</strong>, 79 (1989).</li>
+<li>J. A. J. Metz, R. M. Nisbet, S. A. H. Geritz, <a
+href="https://doi.org/10.1016/0169-5347(92)90073-k">How should we define
+‘fitness’ for general ecological scenarios?</a>, <em>Trends Ecol.
+Evol.</em> <strong>7</strong>, 198 (1992).</li>
+<li>S. D. Mylius, O. Diekmann, <a
+href="https://doi.org/10.2307/3545651">On evolutionarily stable life
+histories, optimization and the need to be specific about density
+dependence</a>, <em>Oikos</em> <strong>74</strong>, 218 (1995).</li>
+<li>U. Dieckmann, R. Law, <a
+href="https://doi.org/10.1007/bf02409751">The dynamical theory of
+coevolution: a derivation from stochastic ecological processes</a>,
+<em>J. Math. Biol.</em> <strong>34</strong>, 579 (1996).</li>
+<li>I.-N. Wang, D. E. Dykhuizen, L. B. Slobodkin, <a
+href="https://doi.org/10.1007/bf01237884">The evolution of phage lysis
+timing</a>, <em>Evol. Ecol.</em> <strong>10</strong>, 545 (1996).</li>
+<li>S. A. H. Geritz, É. Kisdi, G. Meszéna, J. A. J. Metz, <a
+href="https://doi.org/10.1023/a:1006554906681">Evolutionarily singular
+strategies and the adaptive growth and branching of the evolutionary
+tree</a>, <em>Evol. Ecol.</em> <strong>12</strong>, 35 (1998).</li>
+<li>S. T. Abedon, P. Hyman, C. Thomas, <a
+href="https://doi.org/10.1128/aem.69.12.7499-7506.2003">Experimental
+examination of bacteriophage latent-period evolution as a response to
+bacterial availability</a>, <em>Appl. Environ. Microbiol.</em>
+<strong>69</strong>, 7499 (2003).</li>
+<li>T. Yoshida, L. E. Jones, S. P. Ellner, G. F. Fussmann, N. G.
+Hairston Jr., <a href="https://doi.org/10.1038/nature01767">Rapid
+evolution drives ecological dynamics in a predator–prey system</a>,
+<em>Nature</em> <strong>424</strong>, 303 (2003).</li>
+<li>J. S. Weitz, H. Hartman, S. A. Levin, <a
+href="https://doi.org/10.1073/pnas.0504062102">Coevolutionary arms races
+between bacteria and bacteriophage</a>, <em>Proc. Natl. Acad. Sci.
+USA</em> <strong>102</strong>, 9535 (2005).</li>
+<li>I.-N. Wang, <a
+href="https://doi.org/10.1534/genetics.105.045922">Lysis timing and
+bacteriophage fitness</a>, <em>Genetics</em> <strong>172</strong>, 17
+(2006).</li>
+<li>J. J. Bull, <a
+href="https://doi.org/10.1016/j.jtbi.2006.01.027">Optimality models of
+phage life history and parallels in disease evolution</a>, <em>J. Theor.
+Biol.</em> <strong>241</strong>, 928 (2006).</li>
+<li>R. H. Heineman, J. J. Bull, <a
+href="https://doi.org/10.1111/j.1558-5646.2007.00132.x">Testing
+optimality with experimental evolution: lysis time in a
+bacteriophage</a>, <em>Evolution</em> <strong>61</strong>, 1695
+(2007).</li>
+<li>J. R. Meyer, D. T. Dobias, J. S. Weitz, J. E. Barrick, R. T. Quick,
+R. E. Lenski, <a
+href="https://doi.org/10.1126/science.1214449">Repeatability and
+contingency in the evolution of a key innovation in phage lambda</a>,
+<em>Science</em> <strong>335</strong>, 428 (2012).</li>
+<li>L. Van Valen, A new evolutionary law, <em>Evol. Theory</em>
+<strong>1</strong>, 1 (1973).</li>
+</ul>
+<div class="pagenav bottom">
+  <a href="index.html">&larr; Back to index</a>
+  <a class="download" href="l13.md" download>&darr; Markdown</a>
+</div>
+</main>
+<footer class="site">
+  Jacopo Grilli · ICTP, Trieste · <a href="/">jacopogrilli.github.io</a>
+</footer>
+</body>
+</html>
