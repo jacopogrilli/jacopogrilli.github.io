@@ -34,8 +34,8 @@ Exercises for the exam [Exercises](exercises.html)
 
 ### How to reach the exam
 
-The exam is at ICTP, in the Quantitative Life Sciences (QLS) section, **2nd floor of the [Former SISSA Building](https://www.ictp.it/building/former-sissa-building)** (Via Beirut 2-4), next to the ICTP main building. It is *not* at SISSA in via Bonomea, where the classes were.
+The exam is at ICTP, in the **Common Area** of the Quantitative Life Sciences (QLS) section, **2nd floor of the [Former SISSA Building](https://www.ictp.it/building/former-sissa-building)** (Via Beirut 2-4), next to the ICTP main building. It is *not* at SISSA in via Bonomea, where the classes were.
 
 1. Take **bus 6** (direction Grignano) and get off at the ICTP stop on Strada Costiera.
 2. If you do not have your ICTP badge yet, first pick it up at the **Infopoint**, in the lobby of the Leonardo Building (main entrance, ground floor, Strada Costiera 11).
-3. Walk to the Former SISSA Building (see the [campus map](https://www.ictp.it/home/campus-map)), then follow the signs for QLS to the 2nd floor.
+3. Walk to the Former SISSA Building (see the [campus map](https://www.ictp.it/home/campus-map)), then follow the signs for QLS to the 2nd floor: the exam is in the **Common Area**.
